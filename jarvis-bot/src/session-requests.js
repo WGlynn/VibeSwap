@@ -81,6 +81,19 @@ export function detectActionRequest(text) {
   return null;
 }
 
+// The request a message makes, counting a short "same again" said in reply to an earlier request (Will
+// 2026-12-23: "same command this time Jarvis but for me ?" replied to a job for Claude Code and was lost).
+const SAME_AGAIN = /\b(?:same|again)\b|\b(?:now|do (?:it|that|one)|this time)\b[^.\n]{0,40}\bfor\b/i;
+export function detectMessageRequest(message) {
+  const text = message?.text || message?.caption || '';
+  const own = detectActionRequest(text);
+  if (own) return own;
+  const quoted = message?.reply_to_message?.text || message?.reply_to_message?.caption || '';
+  if (!quoted || text.length > 200 || !SAME_AGAIN.test(text)) return null;
+  const earlier = detectActionRequest(quoted);
+  return earlier?.action === 'other' ? earlier : null;
+}
+
 // One request per message: code may queue it before the model runs, and the model may still call
 // ask_session for the same message.
 const queuedByMessage = new Map(); // `${chatId}:${messageId}` -> request id

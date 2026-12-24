@@ -76,7 +76,7 @@ test('U4 a request carries the message it replied to, so the session can act on 
 
 test('U5 in a group, Will\'s unaddressed ask is queued before anything is said; anyone else\'s gets no proactive reply', () => {
   const idx = src('index.js');
-  assert.match(idx, /const unaddressedAsk = detectActionRequest\(msgText\);/);
+  assert.match(idx, /const unaddressedAsk = detectMessageRequest\(ctx\.message\);/);
   assert.match(idx, /if \(unaddressedAsk && String\(ctx\.from\.id\) === String\(config\.ownerUserId\)\) \{/);
   assert.match(idx, /queueFromMessage\(\{ chat: ctx\.chat, from: ctx\.from, message: ctx\.message, userName, isOwner: true \}, unaddressedAsk\.action\)/);
   assert.match(idx, /await ctx\.reply\(QUEUED_NOTE, \{ parse_mode: undefined \}\);/);

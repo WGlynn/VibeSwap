@@ -275,7 +275,7 @@ import { loadDirectives, flushDirectives, detectDirective, getDirective, setDire
 import { recordExchange, recordUncleanShutdown, recordHealthEvent } from './feed.js';
 import { startEmail, stopEmail, handleEmailApi } from './email.js';
 import { handleSendFileApi, handleRecordApi } from './session-api.js';
-import { pendingReceipts, markDelivered, confirmationPrompt, detectActionRequest, queueSessionRequest, queueFromMessage, noteSessionReply, answeredInChat } from './session-requests.js';
+import { pendingReceipts, markDelivered, confirmationPrompt, detectMessageRequest, queueSessionRequest, queueFromMessage, noteSessionReply, answeredInChat } from './session-requests.js';
 import { handleClaim, handleUnclaim, handleIdentityAdmin } from './identity-claim.js';
 import { turnRecord, QUEUED_NOTE } from './protocol.js';
 import { quickReply, isBareAck } from './quick-reply.js';
@@ -7029,7 +7029,10 @@ bot.on('text', async (ctx) => {
       registerChat(ctx.chat.id);
       return;
     }
-    if (chatMode === 'tag-only' && !isMentioned && !isReplyToBot) {
+    // Tag-only limits chatter, not Will's own jobs: one he gives the bot by name still goes through
+    // (2026-12-23: a named request in a tag-only group got silence).
+    const ownerJob = isCalledByName && String(ctx.from.id) === String(config.ownerUserId) && detectMessageRequest(ctx.message);
+    if (chatMode === 'tag-only' && !isMentioned && !isReplyToBot && !ownerJob) {
       // HARD RETURN — only @mentions and replies pass in tag-only mode.
       // Name triggers ("jarvis", "jar", "j") are suppressed.
       // Directive changes are handled above (line 5211) before we reach here.
@@ -7068,7 +7071,7 @@ bot.on('text', async (ctx) => {
     // the bot: nothing was queued, and the proactive path answered "noted." for a save nobody did. An
     // action ask from Will goes to his own session wherever he says it, with the message it replied to.
     // Anyone else's unaddressed ask gets no proactive reply; naming the bot queues it on the addressed path.
-    const unaddressedAsk = detectActionRequest(msgText);
+    const unaddressedAsk = detectMessageRequest(ctx.message);
     if (unaddressedAsk && String(ctx.from.id) === String(config.ownerUserId)) {
       const queued = queueFromMessage({ chat: ctx.chat, from: ctx.from, message: ctx.message, userName, isOwner: true }, unaddressedAsk.action);
       if (queued.id) {
@@ -7511,7 +7514,7 @@ bot.on('text', async (ctx) => {
     // Will 2026-11-01: first work out what Jarvis needs his Claude Code session to do. Code does it, so
     // the honest path does not depend on the model choosing the tool (session-requests.js).
     const addressedToBot = ctx.chat.type === 'private' || isMentioned || isReplyToBot || isCalledByName;
-    const actionAsk = addressedToBot ? detectActionRequest(ctx.message.text) : null;
+    const actionAsk = addressedToBot ? detectMessageRequest(ctx.message) : null;
     if (actionAsk) {
       const queued = queueFromMessage({ chat: ctx.chat, from: ctx.from, message: ctx.message, userName, isOwner: String(ctx.from.id) === String(config.ownerUserId) }, actionAsk.action);
       if (queued.id) {

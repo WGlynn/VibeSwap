@@ -154,3 +154,16 @@ test('S13 a long job reaches the session whole, and a stranger still waits for a
   const row = readFileSync(mod.REQUESTS_PATH, 'utf-8').trim().split('\n').map((l) => JSON.parse(l)).find((x) => x.id === q.id);
   assert.match(row.details, /END$/);
 });
+
+test('S14 "same again" in reply to a job is a request; in reply to anything else it is not (Will 2026-12-23)', () => {
+  const job = { text: '@JarvisBot send this job to Claude code, summarize the thread' };
+  const ask = (text, reply_to_message) => mod.detectMessageRequest({ text, reply_to_message })?.action ?? null;
+  assert.equal(ask('same command this time Jarvis but for me ?', job), 'other');
+  assert.equal(ask('again please', job), 'other');
+  assert.equal(ask('now do it for the other thread', job), 'other');
+  assert.equal(ask('lol nice', job), null);
+  assert.equal(ask('same here', { text: 'I love this song' }), null);
+  assert.equal(ask('same command but for me'), null);
+  assert.equal(ask('jarvis have claude code check the repo'), 'other');
+  assert.match(src('index.js'), /chatMode === 'tag-only' && !isMentioned && !isReplyToBot && !ownerJob/);
+});

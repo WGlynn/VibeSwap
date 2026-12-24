@@ -34,7 +34,7 @@ const recent = new Map(); // userId -> request timestamps (ms)
 
 export const ASK_SESSION_TOOL = {
   name: 'ask_session',
-  description: "Ask Will's Claude Code session to do something you cannot do from this chat. Use it whenever someone asks you to track, note, remember, record, add to the board, or follow up on something. Actions: note (add or correct a fact in the shared notes: people, projects, topics), board (add or update an item on the project board), other (anything else; waits for Will's approval unless Will asked). The session does the work and you confirm in this chat when it is done. After calling it, say the request is queued for Will's session, never that it is done.",
+  description: "Ask Will's Claude Code session to do something you cannot do from this chat. Use it whenever someone asks you to track, note, remember, record, add to the board, or follow up on something, and whenever someone asks you to send, pass or give a job to Claude Code (action other; never say you cannot reach it). Actions: note (add or correct a fact in the shared notes: people, projects, topics), board (add or update an item on the project board), other (anything else; waits for Will's approval unless Will asked). The session does the work and you confirm in this chat when it is done. After calling it, say the request is queued for Will's session, never that it is done.",
   input_schema: {
     type: 'object',
     properties: {
@@ -61,10 +61,21 @@ const POLITE = /\b(?:can|could|would|will)\s+(?:you|u)\b|\bplease\b|\bpls\b|^\s*
 const IMPERATIVE = /^\s*(?:@\w+\s+)?(?:(?:hey\s+)?(?:jarvis|j)[,:!]?\s+)?(?:please\s+)?(?:keep track|keep an eye|note|make a note|remember|track|record|save|write|add|put|log)\b/i;
 const QUESTION_ABOUT = /^\s*(?:@\w+\s+)?(?:(?:hey\s+)?(?:jarvis|j)[,:!]?\s+)?(?:what|how|why|when|where|who|do|does|did|is|are|have|has)\b/i;
 const REMINISCE = /\bremember when\b/i;
+// "Send this job to Claude Code" (Will 2026-12-23): nothing matched, so nothing was
+// queued and the model said it could not. The verb must open the message or a clause, or follow "please",
+// "can you" or the bot's name, so talk about Claude Code ("I'll ask claude code tomorrow") is not a request.
+const SESSION = "(?:claude\\s*code|(?:will'?s|your|the)\\s+(?:claude\\s+)?(?:code\\s+)?session|your\\s+claude)\\b";
+const SESSION_ASK = new RegExp(
+  "(?:^|[.!?\\n,;:]|\\b(?:please|pls|jarvis)\\b|@\\w+|\\b(?:can|could|would|will)\\s+(?:you|u)\\b(?:\\s+(?:please|pls))?)\\s*"
+  + `(?:(?:send|pass|hand|forward|feed|give|route|queue|relay|submit|assign)\\b[^.?!\\n]{0,80}?\\b(?:to|for)\\s+${SESSION}`
+  + `|(?:ask|tell|have|get|let|make|use|send|give|hand|assign)\\s+${SESSION}(?=\\s*\\S))`, 'i');
 
 export function detectActionRequest(text) {
   const t = String(text || '');
-  if (!t.trim() || t.length > 1500 || REMINISCE.test(t) || QUESTION_ABOUT.test(t)) return null;
+  if (!t.trim() || t.length > 1500 || REMINISCE.test(t)) return null;
+  // Before the question check: "have Claude Code run it" opens with a question word.
+  if (SESSION_ASK.test(t)) return { action: 'other' };
+  if (QUESTION_ABOUT.test(t)) return null;
   if (BOARD_ASK.test(t) && (POLITE.test(t) || IMPERATIVE.test(t))) return { action: 'board' };
   if (NOTE_ASK.test(t) && (POLITE.test(t) || IMPERATIVE.test(t))) return { action: 'note' };
   return null;
@@ -102,7 +113,7 @@ export function queueSessionRequest(ctx, input = {}, { internal = false } = {}) 
     from: { id: ctx.userId ?? null, name: clip(ctx.userName, 80) || null, isOwner: !!ctx.isOwner },
     action,
     summary,
-    details: clip(input.details, 1000) || null,
+    details: clip(input.details, 3000) || null,
     needsApproval,
   };
   try {
@@ -124,9 +135,12 @@ export function queueSessionRequest(ctx, input = {}, { internal = false } = {}) 
 export function queueFromMessage({ chat, from, message, userName, isOwner }, action) {
   const quoted = message?.reply_to_message?.text || message?.reply_to_message?.caption || '';
   const author = message?.reply_to_message?.from?.username || message?.reply_to_message?.from?.first_name || 'someone';
+  const text = message?.text || message?.caption || '';
+  // The summary is cut at 300 characters; a longer job goes to the session whole.
+  const details = [text.length > 250 ? `Full message: ${text}` : '', quoted ? `In reply to ${author}: "${quoted}"` : ''].filter(Boolean).join(' | ');
   return queueSessionRequest(
     { chatId: chat?.id, chatType: chat?.type, chatTitle: chat?.title, messageId: message?.message_id, userId: from?.id, userName, isOwner },
-    { action, summary: `${userName}: ${message?.text || message?.caption || ''}`, details: quoted ? `In reply to ${author}: "${quoted}"` : undefined },
+    { action, summary: `${userName}: ${text}`, details: details || undefined },
   );
 }
 

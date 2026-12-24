@@ -123,3 +123,34 @@ test('S11 one message makes one request, even if the model also calls ask_sessio
   assert.equal(second.id, first.id);
   assert.equal(second.duplicate, true);
 });
+
+test('S12 "send this to Claude Code" is queued by code, and talk about Claude Code is not (Will 2026-12-23)', () => {
+  for (const text of [
+    '@JarvisBot send this job to Claude code, give me a full breakdown of the thread',
+    'jarvis have claude code run the ring test again',
+    'have Claude Code check the repo',
+    'can you ask claude code to post the numbers here?',
+    'jarvis, tell your session to look at issue 2',
+    'please pass this to claude code',
+    'jarvis give claude code this job: summarize the thread',
+    "j, forward that to Will's session",
+  ]) assert.equal(mod.detectActionRequest(text)?.action, 'other', text);
+  for (const text of [
+    "I'll ask claude code to fix it tomorrow",
+    "don't send this to claude code",
+    'did you send that to claude code?',
+    'how do I ask claude code to run tests?',
+    'claude code is expensive',
+    'have you tried claude code',
+    'I use claude code every day',
+  ]) assert.equal(mod.detectActionRequest(text), null, text);
+});
+
+test('S13 a long job reaches the session whole, and a stranger still waits for approval', () => {
+  const text = `send this to claude code: ${'word '.repeat(150)}END`;
+  const base = { chat: { id: -100123, type: 'supergroup', title: 'Test Room' }, userName: 'Ana' };
+  const q = mod.queueFromMessage({ ...base, from: { id: 990 }, message: { message_id: 8801, text }, isOwner: false }, 'other');
+  assert.equal(q.needsApproval, true);
+  const row = readFileSync(mod.REQUESTS_PATH, 'utf-8').trim().split('\n').map((l) => JSON.parse(l)).find((x) => x.id === q.id);
+  assert.match(row.details, /END$/);
+});

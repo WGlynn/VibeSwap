@@ -6,6 +6,7 @@ import { recordUsage } from './compute-economics.js';
 import { getTriageModifier, getResponseModifier } from './persona.js';
 import { runLocalCRPC } from './crpc.js';
 import { speak, turnRecord } from './protocol.js';
+import { takesCorePosition } from './positions.js';
 import { recordHealthEvent } from './feed.js';
 
 // ============ Adaptive Triage — Reward Signal Feedback Loop ============
@@ -329,6 +330,11 @@ export async function generateProactiveResponse(text, userName, responseHint, sy
   const spoken = speak(raw, opts.record || turnRecord({ chatType: 'group' }));
   if (spoken.violations.length) {
     recordHealthEvent({ kind: 'fake_action_blocked', where: 'proactive', chatType: opts.record?.chatType || 'group', violations: spoken.violations, removed: spoken.removed.map((x) => x.slice(0, 160)) });
+  }
+  // Nobody asked for this one, so a position on Noesis core design is dropped, not queued (positions.js).
+  if (takesCorePosition(spoken.reply, text)) {
+    recordHealthEvent({ kind: 'position_held', where: 'proactive', chatType: opts.record?.chatType || 'group' });
+    return null;
   }
   return spoken.reply || null;
 }

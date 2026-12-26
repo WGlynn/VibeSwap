@@ -28,7 +28,8 @@ export const SAFE_ACTIONS = ['note', 'board'];
 const ACTIONS = [...SAFE_ACTIONS, 'other'];
 // Queued by code only, never offered to the model (the ask_session enum is ACTIONS): identity_mint tells
 // the session a Vibeswap identity serial is pending for the next mint batch (identity-claim.js).
-const INTERNAL_ACTIONS = ['identity_mint'];
+// position_review: a reply on Noesis core design was held for the session and Will (positions.js).
+const INTERNAL_ACTIONS = ['identity_mint', 'position_review'];
 const MAX_PER_HOUR = 5; // per person, Will exempt: a flood of requests is the cheapest attack here
 const recent = new Map(); // userId -> request timestamps (ms)
 

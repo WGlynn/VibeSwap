@@ -6,6 +6,7 @@ import { loadSystemPrompt, getCellContext, getCellStats } from './memory.js';
 import { constitutionChanged } from './constitution.js';
 import { speak, turnRecord, protocolLine, stripProtocolLine } from './protocol.js';
 import { offerableFacts, scopeOf } from './provenance.js';
+import { takesCorePosition, holdNote, reviewPosition } from './positions.js';
 import { ASK_SESSION_TOOL, queueSessionRequest, askSessionResult } from './session-requests.js';
 import { getChatMode } from './directives.js';
 import { recordHealthEvent } from './feed.js';
@@ -2386,6 +2387,32 @@ async function _sendToLLM(chatId, userName, chatType, history, maxTokensOverride
       recordHealthEvent({ kind: 'fake_action_blocked', where: 'protocol', chatType, violations: spoken.violations, removed: spoken.removed.map(x => x.slice(0, 160)) });
     }
     let assistantMessage = spoken.reply || '...';
+
+    // ============ Core positions get a second look (positions.js, 2026-12-26) ============
+    const ownerDm = chatType === 'private' && String(effectiveUserId) === String(config.ownerUserId);
+    if (!ownerDm && takesCorePosition(assistantMessage, messageText)) {
+      const review = await reviewPosition({
+        draft: assistantMessage,
+        asked: messageText,
+        ask: async (prompt) => {
+          const r = await llmChat({ _background: true, max_tokens: 6000, messages: [{ role: 'user', content: prompt }] });
+          return (r?.content || []).filter((x) => x.type === 'text').map((x) => x.text).join('');
+        },
+      });
+      let held = null;
+      if (review.action !== 'send') {
+        held = queueSessionRequest({
+          chatId, chatType, chatTitle: turn.chatTitle, messageId: turn.messageId, userId: effectiveUserId, userName,
+          isOwner: String(effectiveUserId) === String(config.ownerUserId),
+        }, {
+          action: 'position_review',
+          summary: `Noesis core design, asked by ${userName}: ${messageText}`,
+          details: `Draft not sent: ${assistantMessage}${review.reply ? ` | Sent instead: ${review.reply}` : ''}`,
+        }, { internal: true });
+        assistantMessage = review.reply || holdNote(assistantMessage, !!held.id);
+      }
+      recordHealthEvent({ kind: 'position_review', where: 'chat', chatType, action: review.action, request: held?.id || null, error: held?.error || null });
+    }
 
     // ============ Group Chat Length Gate ============
     // LLMs ignore "be concise" rules. Code doesn't.

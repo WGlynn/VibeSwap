@@ -2395,7 +2395,7 @@ async function _sendToLLM(chatId, userName, chatType, history, maxTokensOverride
         draft: assistantMessage,
         asked: messageText,
         ask: async (prompt) => {
-          const r = await llmChat({ _background: true, max_tokens: 6000, messages: [{ role: 'user', content: prompt }] });
+          const r = await llmChat({ _background: true, _claudeModel: 'claude-opus-5-6', max_tokens: 6000, messages: [{ role: 'user', content: prompt }] });
           return (r?.content || []).filter((x) => x.type === 'text').map((x) => x.text).join('');
         },
       });

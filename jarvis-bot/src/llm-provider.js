@@ -36,6 +36,7 @@ import { config } from './config.js';
 import { randomUUID, createHash } from 'crypto';
 import { getActivePersonaId as _getPersonaId } from './persona.js';
 import { metered } from './llm-meter.js';
+import { costUsd, dailyCapUsd, estimateUsd, reserve } from './claude-budget.js';
 
 // ============ Truncated Response Error ============
 // Thrown when a provider returns incomplete/truncated JSON.
@@ -616,6 +617,46 @@ export function getProviderPerformanceStats() {
 
 // ============ Claude (Anthropic) Provider ============
 
+// History can hold blocks written by other providers. The API rejects unknown fields, empty text
+// and a conversation that opens with the assistant, so only the fields it knows are sent.
+function claudeBlock(b) {
+  switch (b?.type) {
+    case 'text': return b.text?.trim() ? { type: 'text', text: b.text, ...(b.cache_control ? { cache_control: b.cache_control } : {}) } : null;
+    case 'image':
+    case 'document': return { type: b.type, source: b.source };
+    case 'tool_use': return { type: 'tool_use', id: b.id, name: b.name, input: b.input || {} };
+    case 'tool_result': return {
+      type: 'tool_result', tool_use_id: b.tool_use_id,
+      content: Array.isArray(b.content) ? b.content.map(claudeBlock).filter(Boolean)
+        : typeof b.content === 'string' ? b.content : JSON.stringify(b.content ?? ''),
+      ...(b.is_error ? { is_error: true } : {}),
+    };
+    default: return null;
+  }
+}
+
+// Exported for tests. No temperature: the current models reject sampling settings.
+export function claudeBody(request, defaultModel) {
+  const model = request.model || defaultModel;
+  const messages = (request.messages || []).map(({ role, content }) => ({
+    role, content: Array.isArray(content) ? content.map(claudeBlock).filter(Boolean) : content,
+  })).filter(m => (Array.isArray(m.content) ? m.content.length : m.content?.trim?.()));
+  while (messages[0]?.role === 'assistant') messages.shift();
+  const system = Array.isArray(request.system) ? request.system.map(claudeBlock).filter(Boolean) : request.system;
+  return {
+    model,
+    max_tokens: request.max_tokens || 4096,
+    ...(system?.length ? { system } : {}),
+    messages,
+    ...(request.tools?.length ? {
+      tools: request.tools.map(({ name, description, input_schema }) => ({ name, description, input_schema })),
+    } : {}),
+    // Thinking counts against max_tokens and callers size that for the reply alone. Haiku can
+    // turn it off; the Opus and Sonnet 5.6 models cannot.
+    ...(model === 'claude-haiku-5-5' ? { thinking: { type: 'disabled' } } : {}),
+  };
+}
+
 function createClaudeProvider(providerConfig) {
   // Dynamic import to avoid hard dependency when using other providers
   let client = null;
@@ -623,36 +664,58 @@ function createClaudeProvider(providerConfig) {
   async function getClient() {
     if (!client) {
       const { default: Anthropic } = await import('@anthropic-ai/sdk');
-      client = new Anthropic({ apiKey: providerConfig.apiKey, timeout: 120_000 });
+      // maxRetries 0: llmChat owns retries, so one reservation covers one request.
+      client = new Anthropic({
+        apiKey: providerConfig.apiKey, timeout: 120_000, maxRetries: 0,
+        fetch: (...args) => globalThis.fetch(...args),
+      });
     }
     return client;
   }
 
   return {
     name: 'claude',
-    model: providerConfig.model || 'claude-sonnet-4-5-20250929',
+    model: providerConfig.model || 'claude-haiku-5-5',
+    supportsTools: true,
 
     async chat(request) {
       const c = await getClient();
-      const response = await c.messages.create({
-        model: request.model || this.model,
-        max_tokens: request.max_tokens,
-        system: request.system,
-        messages: request.messages,
-        ...(request.tools?.length ? { tools: request.tools } : {}),
-        ...(request.temperature != null ? { temperature: request.temperature } : {}),
-      });
-      // Already in Anthropic format — pass through
+      const body = claudeBody(request, this.model);
+      const settle = reserve(estimateUsd(body.model, body));
+      if (!settle) throw new ClaudeCapError();
+      let response;
+      try {
+        response = await c.messages.create(body);
+      } catch (err) {
+        // The API answered with an error: nothing was generated. No status (a timeout or a
+        // dropped connection) may still be billed, so that estimate stays counted.
+        if (err?.status) settle(0);
+        throw err;
+      }
+      const u = response.usage || {};
+      const cost = costUsd(body.model, u);
+      settle(cost);
+      console.log(`[claude] ${body.model}: $${cost.toFixed(4)} (cap $${dailyCapUsd()}/day)`);
+      if (response.stop_reason === 'refusal') throw new Error('claude declined the request (stop_reason refusal)');
       return {
         content: response.content,
         stop_reason: response.stop_reason,
         usage: {
-          input_tokens: response.usage.input_tokens,
-          output_tokens: response.usage.output_tokens,
+          input_tokens: (u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) + (u.cache_read_input_tokens || 0),
+          output_tokens: u.output_tokens,
+          cached_tokens: u.cache_read_input_tokens,
         },
       };
     },
   };
+}
+
+// Reaching the cap is a decision, not a fault: llmChat moves on without charging the breaker.
+class ClaudeCapError extends Error {
+  constructor() {
+    super('claude: daily spending cap reached');
+    this.name = 'ClaudeCapError';
+  }
 }
 
 registerProvider('claude', createClaudeProvider);
@@ -1699,11 +1762,22 @@ function activateFallback() {
 
 // ============ Init from Config ============
 
+// Claude as a paid backup behind another primary (2026-12-26). It reads its own key,
+// CLAUDE_BACKUP_API_KEY: pantheon.js, primitive-gate.js and chatterbox call Anthropic directly
+// with ANTHROPIC_API_KEY, which would spend outside the daily cap in claude-budget.js.
+const claudeIsBackup = () => (config.llm?.provider || 'claude') !== 'claude';
+
+// Background work stays on the free models, so the cap is left for people waiting on an answer.
+// A caller that names a Claude model with _claudeModel (the position check) is let through.
+function claudeOffLimits(provider, request) {
+  return provider.name === 'claude' && claudeIsBackup() && request._background && !request._claudeModel;
+}
+
 function getProviderConfig(providerName) {
   return {
     model: (() => {
       switch (providerName) {
-        case 'claude': return config.llm?.model || config.anthropic?.model;
+        case 'claude': return claudeIsBackup() ? (process.env.CLAUDE_BACKUP_MODEL || 'claude-haiku-5-5') : (config.llm?.model || config.anthropic?.model);
         case 'openai': return process.env.OPENAI_MODEL || 'gpt-5.4';
         // Defaults follow Desktop/jarvis-free-models-2026-10-27.md (free-table ids as of that
         // date). Every provider takes a <NAME>_MODEL override so a new key never needs a
@@ -1725,7 +1799,7 @@ function getProviderConfig(providerName) {
     })(),
     apiKey: (() => {
       switch (providerName) {
-        case 'claude': return config.anthropic?.apiKey;
+        case 'claude': return claudeIsBackup() ? process.env.CLAUDE_BACKUP_API_KEY : config.anthropic?.apiKey;
         case 'openai': return config.llm?.openaiApiKey || process.env.OPENAI_API_KEY;
         case 'gemini': return config.llm?.geminiApiKey || process.env.GEMINI_API_KEY;
         case 'deepseek': return config.llm?.deepseekApiKey || process.env.DEEPSEEK_API_KEY;
@@ -1837,7 +1911,8 @@ function classifyComplexity(request) {
     // (b) initialized but circuit-broken / exhausted. In either case forcing the
     // model name through to a foreign provider produces an HTTP 400 (e.g. OpenRouter
     // rejects bare Anthropic-API IDs like `claude-haiku-4-5-20251001`).
-    if (isClaudeModel && (!providerPool.has('claude') || !getCircuitBreaker('claude').allowRequest())) {
+    // (c) Claude is only the backup: old model names in callers must not reach it or Gemini.
+    if (isClaudeModel && (claudeIsBackup() || !providerPool.has('claude') || !getCircuitBreaker('claude').allowRequest())) {
       request._strippedModel = request.model;
       delete request.model;
       return request._background ? 'simple' : 'moderate';
@@ -1935,16 +2010,18 @@ const ESCALATION_CHAINS = {
   // OpenRouter :free model absorb Gemini's 429/503s instead of the user waiting a minute. The old
   // order led with 'openrouter' when it meant Qwen 3.6 Plus (0.80); that model is retired and the
   // name now points at a different free model, so it no longer leads. Ollama stays last.
-  simple:     ['gemini', 'groq', 'openrouter', 'cerebras', 'sambanova', 'together', 'fireworks', 'novita', 'mistral', 'deepseek', 'ollama'],
-  moderate:   ['gemini', 'groq', 'openrouter', 'cerebras', 'sambanova', 'together', 'novita', 'deepseek', 'xai', 'claude'],
-  coding:     ['gemini', 'groq', 'openrouter', 'deepseek', 'openai', 'xai', 'claude'],
-  math:       ['gemini', 'groq', 'openrouter', 'deepseek', 'openai', 'xai', 'claude'],
-  multimodal: ['gemini', 'openrouter', 'xai', 'claude', 'openai'],      // vision only; openrouter stays text-stripped unless OPENROUTER_VISION=true
+  // Claude (paid, capped per day) comes right after Gemini in every chain, so it answers when
+  // Gemini fails and never instead of it (Will 2026-12-26).
+  simple:     ['gemini', 'claude', 'groq', 'openrouter', 'cerebras', 'sambanova', 'together', 'fireworks', 'novita', 'mistral', 'deepseek', 'ollama'],
+  moderate:   ['gemini', 'claude', 'groq', 'openrouter', 'cerebras', 'sambanova', 'together', 'novita', 'deepseek', 'xai'],
+  coding:     ['gemini', 'claude', 'groq', 'openrouter', 'deepseek', 'openai', 'xai'],
+  math:       ['gemini', 'claude', 'groq', 'openrouter', 'deepseek', 'openai', 'xai'],
+  multimodal: ['gemini', 'claude', 'openrouter', 'xai', 'openai'],      // vision only; openrouter stays text-stripped unless OPENROUTER_VISION=true
 
-  // Premium first when a paid key exists (none today), then the voice, then free overflow.
-  reasoning:  ['claude', 'xai', 'openai', 'gemini', 'groq', 'openrouter', 'deepseek'],
-  tooluse:    ['claude', 'gemini', 'openai', 'xai', 'deepseek'],        // Tool use needs native tool support (claude, gemini)
-  complex:    ['claude', 'xai', 'openai', 'gemini', 'groq', 'openrouter', 'deepseek'],
+  // xai and openai lead only when their keys exist (none today), then the voice, then overflow.
+  reasoning:  ['xai', 'openai', 'gemini', 'claude', 'groq', 'openrouter', 'deepseek'],
+  tooluse:    ['gemini', 'claude', 'openai', 'xai', 'deepseek'],        // Tool use needs native tool support (claude, gemini)
+  complex:    ['xai', 'openai', 'gemini', 'claude', 'groq', 'openrouter', 'deepseek'],
 
   explicit:   [], // Caller specified model — use activeProvider
 };
@@ -1953,7 +2030,8 @@ const ESCALATION_CHAINS = {
 const PROVIDER_TIER = {
   groq: 0, cerebras: 0, sambanova: 0, fireworks: 0, novita: 0, openrouter: 0, mistral: 0, together: 0,
   deepseek: 1, gemini: 1, ollama: -1, // Tier -1: local inference, zero cost
-  claude: 2, openai: 2, xai: 2,
+  claude: 1, // same tier as Gemini, so the quality gate never escalates a Gemini answer to it
+  openai: 2, xai: 2,
 };
 
 function getProviderForComplexity(complexity) {
@@ -2295,7 +2373,7 @@ function markQuotaExhausted(provider, model, k, error) {
 }
 
 // ============ Per-Provider Request Shaping ============
-// Claude gets the request untouched. Native-tool providers (Gemini) keep tools plus the
+// Claude as primary gets the request untouched. Native-tool providers (Gemini) keep tools plus the
 // current turn's tool exchange. Everyone else gets tools stripped and history flattened, as
 // before. Model is always stripped for non-Claude: callers pass a Claude-era model id, and
 // each provider's chat() falls back to its own model (or a rotated one set by llmChat).
@@ -2304,7 +2382,7 @@ const TOOL_DEGRADE_MS = 10 * 60_000;
 const toolDegradeUntil = new Map(); // provider → epoch ms; native tools off after a tool 400
 
 function shapeRequestFor(provider, request) {
-  if (provider.name === 'claude' || !request.messages) return request;
+  if ((provider.name === 'claude' && !claudeIsBackup()) || !request.messages) return request;
   const { tools, model, ...cleaned } = request;
   const native = provider.supportsTools && tools?.length
     && !((toolDegradeUntil.get(provider.name) || 0) > Date.now());
@@ -2312,6 +2390,7 @@ function shapeRequestFor(provider, request) {
     ? { ...cleaned, tools, messages: flattenPriorToolExchanges(cleaned.messages) }
     : { ...cleaned, messages: flattenToolExchanges(cleaned.messages) };
   if (!isVisionProvider(provider.name)) shaped.messages = stripMediaBlocks(shaped.messages);
+  if (provider.name === 'claude' && request._claudeModel) shaped.model = request._claudeModel;
   return shaped;
 }
 
@@ -2368,6 +2447,13 @@ export async function llmChat(request) {
     escalationChain = getEscalationChain(complexity);
     if (escalationChain.length === 0) escalationChain = [activeProvider];
   }
+
+  // _claudeModel asks for one named Claude model first; everything else in the chain backs it up.
+  if (request._claudeModel && providerPool.has('claude')) {
+    const claude = providerPool.get('claude');
+    escalationChain = [claude, ...escalationChain.filter(p => p !== claude)];
+  }
+  escalationChain = escalationChain.filter(p => !claudeOffLimits(p, request));
 
   // Thinking is sized by what the user asked, not by the route (background work never thinks hard)
   const messageClass = (complexity === 'tooluse' || complexity === 'explicit')
@@ -2518,6 +2604,12 @@ export async function llmChat(request) {
           return result;
 
         } catch (error) {
+          if (error instanceof ClaudeCapError) {
+            cascadeTrail.push({ provider: currentProvider.name, status: 'daily_cap', tier: providerTier });
+            lastError ||= error;
+            console.warn('[claude] daily cap reached, using the other models');
+            break;
+          }
           lastError = error;
           const latencyMs = Date.now() - attemptStart;
           const errStatus = httpStatusOf(error);
@@ -2658,6 +2750,7 @@ export async function llmChat(request) {
 
   for (const fb of fallbackProviders) {
     if (triedProviders.has(fb.name)) continue; // Already tried
+    if (claudeOffLimits(fb, originalRequest)) continue;
 
     const fbCB = getCircuitBreaker(fb.name, bg);
     if (!fbCB.allowRequest()) continue;
@@ -2687,6 +2780,7 @@ export async function llmChat(request) {
         .digest('hex');
       return result;
     } catch (fbErr) {
+      if (fbErr instanceof ClaudeCapError) { lastError ||= fbErr; continue; }
       lastError = fbErr;
       getCircuitBreaker(fb.name, bg).recordFailure(fbErr);
       recordProviderPerformance(fb.name, Date.now() - fbStart, false);

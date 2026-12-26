@@ -6,7 +6,7 @@ import { loadSystemPrompt, getCellContext, getCellStats } from './memory.js';
 import { constitutionChanged } from './constitution.js';
 import { speak, turnRecord, protocolLine, stripProtocolLine } from './protocol.js';
 import { offerableFacts, scopeOf } from './provenance.js';
-import { takesCorePosition, holdNote, reviewPosition } from './positions.js';
+import { takesCorePosition, holdNote, reviewPosition, recentWord, sharesSubject } from './positions.js';
 import { ASK_SESSION_TOOL, queueSessionRequest, askSessionResult } from './session-requests.js';
 import { getChatMode } from './directives.js';
 import { recordHealthEvent } from './feed.js';
@@ -2390,17 +2390,23 @@ async function _sendToLLM(chatId, userName, chatType, history, maxTokensOverride
 
     // ============ Core positions get a second look (positions.js, 2026-12-26) ============
     const ownerDm = chatType === 'private' && String(effectiveUserId) === String(config.ownerUserId);
-    if (!ownerDm && takesCorePosition(assistantMessage, messageText)) {
+    const word = ownerDm ? [] : recentWord({ chatId, ownerId: config.ownerUserId, dir: join(config.dataDir, 'archive'), exceptId: turn.messageId });
+    const core = !ownerDm && takesCorePosition(assistantMessage, messageText);
+    if (core || sharesSubject(assistantMessage, word)) {
       const review = await reviewPosition({
         draft: assistantMessage,
+        word,
         asked: messageText,
         ask: async (prompt) => {
           const r = await llmChat({ _background: true, _claudeModel: 'claude-opus-5-6', max_tokens: 6000, messages: [{ role: 'user', content: prompt }] });
           return (r?.content || []).filter((x) => x.type === 'text').map((x) => x.text).join('');
         },
       });
+      // Off the core topics a check that could not run lets the reply through: it is logged, not held.
+      if (!core && review.action === 'hold') review.action = 'unchecked';
       let held = null;
-      if (review.action !== 'send') {
+      if (!core && review.action === 'rewrite') assistantMessage = review.reply;
+      if (core && review.action !== 'send') {
         held = queueSessionRequest({
           chatId, chatType, chatTitle: turn.chatTitle, messageId: turn.messageId, userId: effectiveUserId, userName,
           isOwner: String(effectiveUserId) === String(config.ownerUserId),
@@ -2411,7 +2417,7 @@ async function _sendToLLM(chatId, userName, chatType, history, maxTokensOverride
         }, { internal: true });
         assistantMessage = review.reply || holdNote(assistantMessage, !!held.id);
       }
-      recordHealthEvent({ kind: 'position_review', where: 'chat', chatType, action: review.action, request: held?.id || null, error: held?.error || null });
+      recordHealthEvent({ kind: 'position_review', where: 'chat', chatType, core, action: review.action, request: held?.id || null, error: held?.error || null });
     }
 
     // ============ Group Chat Length Gate ============

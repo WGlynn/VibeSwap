@@ -7137,7 +7137,7 @@ bot.on('text', async (ctx) => {
             confidence: 1.0,
           };
           try {
-            const reply = await generateProactiveResponse(backslashText, userName, analysis.response_hint, getSystemPrompt(), recentCtx, { record: proactiveRecord });
+            const reply = await generateProactiveResponse(backslashText, userName, analysis.response_hint, getSystemPrompt(), recentCtx, { record: proactiveRecord, chatId: ctx.chat.id });
             if (reply) {
               let clean = stripGroupMarkdown(reply);
               clean = sanitizeOutput(clean);
@@ -7259,7 +7259,7 @@ bot.on('text', async (ctx) => {
           const useCRPC = analysis.confidence >= 0.9;
           const proactiveReply = await generateProactiveResponse(
             msgText, userName, analysis.response_hint, getSystemPrompt(), recentCtx,
-            { useCRPC, normAction: analysis.norm_action || null, record: proactiveRecord }
+            { useCRPC, normAction: analysis.norm_action || null, record: proactiveRecord, chatId: ctx.chat.id }
           );
           if (proactiveReply) {
             let cleanReply = stripGroupMarkdown(proactiveReply);
@@ -7303,7 +7303,7 @@ bot.on('text', async (ctx) => {
             await new Promise(r => setTimeout(r, 2000));
             const retryAnalysis = await analyzeMessage(msgText, userName, getRecentContext(ctx.chat.id, 10));
             if (retryAnalysis.action === 'engage' && retryAnalysis.response_hint) {
-              const retryReply = await generateProactiveResponse(msgText, userName, retryAnalysis.response_hint, getSystemPrompt(), getRecentContext(ctx.chat.id, 10), { record: proactiveRecord });
+              const retryReply = await generateProactiveResponse(msgText, userName, retryAnalysis.response_hint, getSystemPrompt(), getRecentContext(ctx.chat.id, 10), { record: proactiveRecord, chatId: ctx.chat.id });
               if (retryReply) {
                 let cleanRetry = stripGroupMarkdown(retryReply);
                 cleanRetry = sanitizeOutput(cleanRetry);

@@ -6,7 +6,7 @@ import { recordUsage } from './compute-economics.js';
 import { getTriageModifier, getResponseModifier } from './persona.js';
 import { runLocalCRPC } from './crpc.js';
 import { speak, turnRecord } from './protocol.js';
-import { takesCorePosition, recentWord, sharesSubject, reviewPosition } from './positions.js';
+import { takesCorePosition, recentWord, checkReply } from './positions.js';
 import { recordHealthEvent } from './feed.js';
 
 // ============ Adaptive Triage — Reward Signal Feedback Loop ============
@@ -338,16 +338,16 @@ export async function generateProactiveResponse(text, userName, responseHint, sy
   }
   // Nor may it contradict what Will said here lately: on a shared subject it goes out only if the check says so.
   const word = recentWord({ chatId: opts.chatId, ownerId: config.ownerUserId, dir: join(config.dataDir, 'archive') });
-  if (spoken.reply && sharesSubject(spoken.reply, word)) {
-    const { action } = await reviewPosition({
+  if (spoken.reply) {
+    const { action, conflicts } = await checkReply({
       draft: spoken.reply, asked: text, word,
       ask: async (prompt) => {
         const r = await llmChat({ _background: true, max_tokens: 6000, messages: [{ role: 'user', content: prompt }] });
         return (r?.content || []).filter((x) => x.type === 'text').map((x) => x.text).join('');
       },
     });
-    recordHealthEvent({ kind: 'position_review', where: 'proactive', core: false, action: action === 'send' ? 'send' : 'dropped' });
-    if (action !== 'send') return null;
+    if (action !== 'pass') recordHealthEvent({ kind: 'position_review', where: 'proactive', conflicts, action: action === 'send' ? 'send' : 'dropped' });
+    if (action !== 'send' && action !== 'pass') return null;
   }
   return spoken.reply || null;
 }

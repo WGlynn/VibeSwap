@@ -22,6 +22,7 @@
 import { readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
 import { FEED_DIR } from './feed.js';
+import { checkStances, currentStances, plainStances, stanceRules, worthTranslating } from './stances.js';
 
 const NOESIS = /\bnoesis\b|\bstanding\b|proof[- ]of[- ]mind|\bpom\b|identity[\s-]*pow|identitypow|pow[- ]per[- ]identity|\bscope b\b|ноэзис/i;
 const TOPIC = /\b(?:standing|proof[- ]of[- ]mind|pom|nullifier|identity[\s-]*pow|identitypow\w*|pow[- ]per[- ]identity|scope b|wash problem|v\(s\)|finality|voting weight|governance weight|sybil\w*|verified[- ](?:domain|artifact|value)\w*|value measure)(?![\w])|вклад|верифицир|идентичност|сибил|ноэзис/i;
@@ -115,7 +116,7 @@ Answer with the single word SEND, or with REWRITE on the first line and the new 
 }
 
 // ask: async (prompt) => text. Returns { action: 'send' | 'rewrite' | 'hold', reply }.
-export async function reviewPosition({ draft, asked, ask, rules = decidedRules(), word = [], now }) {
+export async function reviewPosition({ draft, asked, ask, rules = [stanceRules(), decidedRules()].filter(Boolean).join('\n'), word = [], now }) {
   try {
     if (!rules) return { action: 'hold', reply: null };
     const out = String(await ask(reviewPrompt({ draft, asked, rules, word, now })) || '').trim();
@@ -125,4 +126,30 @@ export async function reviewPosition({ draft, asked, ask, rules = decidedRules()
     if (m && /[.!?…)"»”]$/.test(m[1].trim())) return { action: 'rewrite', reply: m[1].trim() };
   } catch { /* no second look: hold below */ }
   return { action: 'hold', reply: null };
+}
+
+// The one entry point for a reply about to be sent. core: the draft takes a design position by the word
+// filter. Drafts the word filters miss are translated into stances (stances.js) and compared by code, so a
+// reply that contradicts the held position in unusual words is still caught.
+// Returns { action: 'pass' | 'send' | 'rewrite' | 'hold', reply, core, conflicts }.
+// translate: the cheap model for the translation; ask: the stronger one for the judgment.
+export async function checkReply({ draft, asked, ask, translate = ask, word = [], stances = currentStances() }) {
+  let core = takesCorePosition(draft, asked);
+  let clash = [];
+  if (!core && !sharesSubject(draft, word)) {
+    if (!worthTranslating(draft, asked)) return { action: 'pass', reply: draft, core, conflicts: [] };
+    const found = await checkStances({ draft, asked, ask: translate, stances });
+    if (!found.conflicts.length) return { action: found.checked ? 'send' : 'pass', reply: draft, core, conflicts: [] };
+    clash = found.conflicts.map((c) => c.key);
+    core = true;
+  }
+  const review = await reviewPosition({ draft, asked, ask, word });
+  // The two looks disagree: translate once more. Only a clash seen twice blocks a reply the reviewer passed.
+  if (clash.length && review.action === 'send') {
+    const again = await checkStances({ draft, asked, ask: translate, stances });
+    if (again.checked && !again.conflicts.length) return { action: 'send', reply: draft, core, conflicts: [] };
+  }
+  // Code already found a clash: the reviewer may fix it, not wave it through. Without a fix the held positions are stated as they are.
+  if (clash.length && review.action !== 'rewrite') return { action: 'rewrite', reply: plainStances(clash, stances), core, conflicts: clash };
+  return { ...review, core, conflicts: clash };
 }

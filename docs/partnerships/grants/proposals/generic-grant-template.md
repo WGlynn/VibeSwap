@@ -52,7 +52,7 @@ Replace all [AMOUNT] markers with the specific funding request.
 
 **Total external funding received: $0.**
 
-No venture capital. No pre-mine. No team token allocation. No grants. No friends-and-family round. One founder, one AI co-founder, and a year of building in a cave with a box of scraps.
+No venture capital. No pre-mine. No team token allocation. No grants. No friends-and-family round. One founder, one AI co-founder, and months of building in a cave with a box of scraps.
 
 VibeSwap is an omnichain DEX that eliminates MEV (Maximal Extractable Value) through commit-reveal batch auctions with uniform clearing prices. Every 10 seconds, the protocol runs a batch auction cycle: 8 seconds for encrypted order commitment, 2 seconds for simultaneous reveal, followed by settlement at a single uniform clearing price. This design makes frontrunning and sandwich attacks structurally impossible — not mitigated, not redistributed, but eliminated by construction.
 
@@ -248,7 +248,7 @@ Adapt the emphasis based on what the grant program values most:
 
 **Every dollar goes to development.** No VC to pay back. No team tokens to vest. No investors expecting a return. Zero extraction means 100% of funding goes to infrastructure, security, and ecosystem growth.
 
-**The risk profile is inverted.** Typical grant: fund an idea, hope it gets built. This grant: fund a working protocol, watch it scale. The technical risk has already been retired by a year of unpaid building.
+**The risk profile is inverted.** Typical grant: fund an idea, hope it gets built. This grant: fund a working protocol, watch it scale. The technical risk has already been retired by months of unpaid building.
 
 **Open source public good.** All code is MIT licensed. The commit-reveal batch auction pattern is free for anyone to adopt. Funding VibeSwap funds the reference implementation that makes MEV-free trading available to the entire ecosystem.
 

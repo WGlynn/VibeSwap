@@ -306,7 +306,7 @@ The synthesis -- GenTu as WHERE, IT as WHAT, Proof of Mind as HOW -- is not a co
 - tbhxnest. *GenTu: Persistent Execution Substrate*. Whitepaper, 2026.
 - Freedomwarrior13. *IT Token: Native Chain Object Design*. Design document, 2026.
 - Freedomwarrior13. *Code Cells as Conscious Agents: The Micro-Interface Vision*. Research notes, 2026.
-- Glynn, W. & JARVIS. *VibeSwap: Cooperative Capitalism as Mechanism Design*. VibeSwap Research, 2025-2026.
+- Glynn, W. & JARVIS. *VibeSwap: Cooperative Capitalism as Mechanism Design*. VibeSwap Research, 2026.
 - Glynn, W. & JARVIS. *PsiNet: Psychic Network for AI Context*. Protocol specification, 2026.
 - Glynn, W. & JARVIS. *Proof of Mind & Mutualist Absorption*. TIER 12, JarvisxWill Common Knowledge Base, 2026.
 - Lipton, B. H. & Bhaerman, S. *Spontaneous Evolution*. Hay House, 2009.

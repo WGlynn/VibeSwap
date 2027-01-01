@@ -9,7 +9,7 @@
 
 In start-up parlance, "bootstrap phase" is a well-known stage. For a crypto protocol, it's the period between "zero users" and "community has emergent properties" (see [Cooperative Emergence Threshold](../../concepts/ai-native/COOPERATIVE_EMERGENCE_THRESHOLD.md)).
 
-For VibeSwap, bootstrap is roughly 2025-2028.
+For VibeSwap, bootstrap is roughly 2026-2028.
 
 During bootstrap, ordinary metrics mislead:
 - Active-contributor count grows (mostly early enthusiasts).
@@ -273,4 +273,4 @@ Apply to any decentralized community — VibeSwap-specific or not.
 
 ## One-line summary
 
-*Bootstrap (2025-2028) converts early contributors into durable community. Specific funnel tactics (small-contribution ramp, paired onboarding, office hours, problem-match) + anti-grift filters (long-form first-engagement, no-speculation, multi-type required, evidence-hash, community-policing) + culture norms (density, substance, attribution, failure-honesty, mentorship). Weekly/monthly/quarterly metrics track progress. Budget ~$500K for community + education + moderation. End state: community self-sustains by 2027-2028.*
+*Bootstrap (2026-2028) converts early contributors into durable community. Specific funnel tactics (small-contribution ramp, paired onboarding, office hours, problem-match) + anti-grift filters (long-form first-engagement, no-speculation, multi-type required, evidence-hash, community-policing) + culture norms (density, substance, attribution, failure-honesty, mentorship). Weekly/monthly/quarterly metrics track progress. Budget ~$500K for community + education + moderation. End state: community self-sustains by 2027-2028.*

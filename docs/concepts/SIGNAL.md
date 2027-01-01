@@ -54,7 +54,7 @@ Every primitive in this program is an overlay component. Each one closes one gap
 
 A reasonable objection: if the overlay is just files on disk, why does it change how the model behaves? Files are not weights. The model is frozen.
 
-**Instruction-Level Weight Synthesis** (arXiv 2509.00251, ICLR 2026 RSI Workshop) provides the theoretical answer. Structured system instructions — CKB, CLAUDE.md, MEMORY.md — are not passive configuration. They function as **axiomatic constraints that shape attention patterns before the first user token is processed**. Empirically, they produce effects equivalent in kind to gradient-based fine-tuning:
+**Instruction-Level Weight Shaping** (arXiv 2509.00251, ICLR 2026 RSI Workshop) provides the theoretical answer. Structured system instructions — CKB, CLAUDE.md, MEMORY.md — are not passive configuration. They function as **axiomatic constraints that shape attention patterns before the first user token is processed**. Empirically, they produce effects equivalent in kind to gradient-based fine-tuning:
 
 ```
 W_effective = W_base + κ · L_S · ‖δS‖₂

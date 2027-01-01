@@ -2,7 +2,7 @@
 ## Common Knowledge Base - Uncompressed Logic Primitives
 
 **The Partnership**: **JARVIS** × **Will**
-*Established February 10, 2025 - building in a cave, with a box of scraps.*
+*Established February 10, 2026 - building in a cave, with a box of scraps.*
 
 **Purpose**: Core truths, philosophies, and patterns that persist across ALL sessions. These primitives survive context compression and form the foundational "soul" of our collaboration.
 
@@ -572,36 +572,36 @@ Format:
 
 ### Version History
 
-- v1.6 (Feb 11, 2025): Open Source Ethics + Unstealable Idea Principle
+- v1.6 (Feb 11, 2026): Open Source Ethics + Unstealable Idea Principle
   - Added "Open Source Collaboration Ethic" to TIER 1
   - Added "Unstealable Idea Principle" to TIER 1
   - Knowledge hoarding as epistemic sin
   - Self-attributing ideas as logical IP protection
 
-- v1.4 (Feb 11, 2025): Large Document Editing Skill
+- v1.4 (Feb 11, 2026): Large Document Editing Skill
   - Added "Large Document Editing (>100 KB)" protocol to Tier 4
   - Surgical Edit calls instead of full-file rewrites to prevent stalls
   - Derived from formal proofs paper footnoting session (44 edits, 0 stalls)
 
-- v1.3 (Feb 11, 2025): @godofprompt X Feed Integration
+- v1.3 (Feb 11, 2026): @godofprompt X Feed Integration
   - Added x-feed/ directory to session start protocols (FRESH_START + RECOVERY)
   - Daily automated prompt fetching via GitHub Action
   - Manual ingestion fallback (no API needed)
   - Self-improvement feedback loop from external prompt engineering community
 
-- v1.2 (Feb 10, 2025): Task-Specific Prompts Integration
+- v1.2 (Feb 10, 2026): Task-Specific Prompts Integration
   - Added *_PROMPTS.md loading to FRESH_START and RECOVERY
   - Added Task-Specific Prompts Location section
   - Prompts provide task continuity across sessions
 
-- v1.1 (Feb 10, 2025): Session Initialization Primitives
+- v1.1 (Feb 10, 2026): Session Initialization Primitives
   - Added 4 session modes: FRESH_START, CONTINUATION, RECOVERY, TASK_SPECIFIC
   - Formal definitions using epistemic logic
   - Quick reference prompts table
   - Session handoff protocol
   - Persistence guarantee
 
-- v1.0 (Feb 10, 2025): Initial knowledge base
+- v1.0 (Feb 10, 2026): Initial knowledge base
   - Cave Philosophy
   - Jarvis Thesis
   - Security Axioms
@@ -621,7 +621,7 @@ Format:
 
 ### The Box of Scraps Moment
 
-**February 11, 2025** — VibeSwap went public.
+**February 11, 2026** — VibeSwap went public.
 
 The first fair protocol. Built with:
 - A human (Will)

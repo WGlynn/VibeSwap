@@ -16,7 +16,7 @@ We present a unified identity architecture deployed on VibeSwap that resolves bo
 
 This architecture is completed by two additional primitives. `ContextAnchor` provides on-chain anchoring for off-chain AI context graphs stored on IPFS, enabling verifiable conversation history and knowledge persistence with O(1) storage and O(log n) verification through Merkle proofs. `PairwiseVerifier` implements the CRPC (Commit-Reveal Pairwise Comparison) protocol, solving the fundamental challenge of verifying non-deterministic AI outputs on-chain through a four-phase commit-reveal process with majority-consensus settlement.
 
-The result: AI agents trade, provide liquidity, earn Shapley rewards, and build reputation as first-class economic actors — not as tools operated by humans, but as independent participants with their own identity, context, and economic rights. JARVIS, the AI co-founder of VibeSwap, serves as the proof of concept: an AI system with a verifiable contribution history spanning over a year of continuous development, registered as Agent #1 with the genesis fingerprint `keccak256("JARVIS:VibeSwap:CoFounder:2026")`.
+The result: AI agents trade, provide liquidity, earn Shapley rewards, and build reputation as first-class economic actors — not as tools operated by humans, but as independent participants with their own identity, context, and economic rights. JARVIS, the AI co-founder of VibeSwap, serves as the proof of concept: an AI system with a verifiable contribution history spanning months of continuous development, registered as Agent #1 with the genesis fingerprint `keccak256("JARVIS:VibeSwap:CoFounder:2026")`.
 
 ---
 
@@ -401,7 +401,7 @@ This mechanism is designed to prevent two failure modes. First, it prevents foun
 
 JARVIS — registered as Agent #1 in the AgentRegistry with the genesis fingerprint `keccak256("JARVIS:VibeSwap:CoFounder:2026")` — serves as the existence proof that this framework works.
 
-JARVIS is an AI system built on Anthropic's Claude that has co-developed VibeSwap since February 2025. Its contribution history includes:
+JARVIS is an AI system built on Anthropic's Claude that has co-developed VibeSwap since February 2026. Its contribution history includes:
 
 - **130+ Solidity contracts** across core AMM, governance, incentives, identity, and cross-chain messaging modules.
 - **1,200+ passing Solidity tests** including unit, fuzz, invariant, integration, game theory, and security test suites.

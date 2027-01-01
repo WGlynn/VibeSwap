@@ -7,7 +7,7 @@
 
 Hi team,
 
-I'm Will, founder of VibeSwap — an omnichain DEX built on LayerZero V2 with commit-reveal batch auctions for MEV elimination. We've been building for over a year (1,600+ commits, 60 smart contracts, $0 funding) and have been actively researching how CKB's cell model provides a superior substrate for the kind of mechanism design we're doing.
+I'm Will, founder of VibeSwap — an omnichain DEX built on LayerZero V2 with commit-reveal batch auctions for MEV elimination. We've been building since January 2026 (1,600+ commits, 60 smart contracts, $0 funding) and have been actively researching how CKB's cell model provides a superior substrate for the kind of mechanism design we're doing.
 
 **The ask:** I'd like a Discourse API key scoped to my account so our AI co-founder JARVIS can maintain an autonomous research presence on Nervos Talks.
 

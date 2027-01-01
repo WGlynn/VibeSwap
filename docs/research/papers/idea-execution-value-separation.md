@@ -286,7 +286,7 @@ The Idea Token makes them liquid.
 4. Harberger, A.C. "The Incidence of the Corporation Income Tax." *Journal of Political Economy*, 1962.
 5. Optimism Collective. "Retroactive Public Goods Funding." 2022.
 6. Glynn, W. "The Idea Token Primitive: Why Ideas Should Be Liquid Assets." VibeSwap Documentation, 2026.
-7. Glynn, W., JARVIS. "VibeSwap: An Omnichain DEX with MEV Elimination through Commit-Reveal Batch Auctions." VibeSwap Whitepaper, 2025.
+7. Glynn, W., JARVIS. "VibeSwap: An Omnichain DEX with MEV Elimination through Commit-Reveal Batch Auctions." VibeSwap Whitepaper, 2026.
 
 ---
 

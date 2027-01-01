@@ -2,9 +2,9 @@
 
 **Why Secrecy Is Now the Only Way Your Ideas Can Be Stolen**
 
-*Faraday1, February 2025*
+*Faraday1, February 2026*
 
-*Sequel to: The Transparency Theorem & The Provenance Thesis (Glynn, 2025)*
+*Sequel to: The Transparency Theorem & The Provenance Thesis (Glynn, 2026)*
 
 ---
 
@@ -72,10 +72,10 @@ The contribution graph turns the act of sharing from a risk into a shield. The m
 ---
 
 ```
-Glynn, W. (2025). "The Inversion Principle: Why Secrecy Is Now the Only
-Way Your Ideas Can Be Stolen." VibeSwap Protocol Documentation. Feb 2025.
+Glynn, W. (2026). "The Inversion Principle: Why Secrecy Is Now the Only
+Way Your Ideas Can Be Stolen." VibeSwap Protocol Documentation. Feb 2026.
 
 Depends on:
-  Glynn, W. (2025). "The Transparency Theorem."
-  Glynn, W. (2025). "The Provenance Thesis."
+  Glynn, W. (2026). "The Transparency Theorem."
+  Glynn, W. (2026). "The Provenance Thesis."
 ```

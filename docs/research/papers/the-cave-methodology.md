@@ -10,7 +10,9 @@
 
 Current AI development assistants are primitive. They suffer from limited context windows, hallucinations, absence of persistent memory, and no capacity for proactive assistance. Most developers respond to these limitations in one of two ways: rejection (refusing to use AI tools at all) or superficiality (using them only for trivial autocomplete and boilerplate). This paper documents a third approach: treating the limitations as curriculum.
 
-Over 60+ sessions of continuous human-AI collaboration spanning February 2025 to March 2026, we developed a systematic methodology — "The Cave Methodology" — for building production-grade software with primitive AI. The methodology produced 98 smart contracts, 3,000+ tests across three testing modalities (unit, fuzz, invariant), a cross-chain port to the Nervos CKB blockchain, a React frontend, a Kalman filter price oracle, a Telegram bot, and a three-node Byzantine fault-tolerant AI network. All of it built in the cave. No VC funding. No team beyond a single human and an AI that forgets everything between sessions.
+*Correction, January 1, 2027: earlier versions gave the start as February 2025 and the length as 13 months. The work began on January 31, 2026, so this paper covers about two months.*
+
+Over 60+ sessions of continuous human-AI collaboration spanning February to March 2026, we developed a systematic methodology — "The Cave Methodology" — for building production-grade software with primitive AI. The methodology produced 98 smart contracts, 3,000+ tests across three testing modalities (unit, fuzz, invariant), a cross-chain port to the Nervos CKB blockchain, a React frontend, a Kalman filter price oracle, a Telegram bot, and a three-node Byzantine fault-tolerant AI network. All of it built in the cave. No VC funding. No team beyond a single human and an AI that forgets everything between sessions.
 
 The central thesis is this: the practices, patterns, and mental models developed to manage AI limitations today will become foundational when AI reaches full capability. We are not just building software. We are building the skills that will define the future of human-AI development. The cave is not the obstacle. The cave is the curriculum.
 
@@ -39,7 +41,7 @@ Both responses are rational given the current state of the tools. But both miss 
 
 There is a third response: treat the limitations as a design constraint and build a systematic methodology around them. Instead of rejecting the tools or using them shallowly, invest in understanding their failure modes, build infrastructure to compensate for their weaknesses, and develop practices that extract maximum value from imperfect assistance.
 
-This is the approach we took. Over 13 months and 44+ documented sessions, we built an omnichain decentralized exchange (VibeSwap), a cross-chain port to a UTXO-based blockchain (Nervos CKB), a frontend, an oracle, a Telegram bot, and a distributed AI network — all through continuous human-AI collaboration under severe tool constraints.
+This is the approach we took. Over about two months and 44+ documented sessions, we built an omnichain decentralized exchange (VibeSwap), a cross-chain port to a UTXO-based blockchain (Nervos CKB), a frontend, an oracle, a Telegram bot, and a distributed AI network — all through continuous human-AI collaboration under severe tool constraints.
 
 The methodology that emerged from this work is not specific to any particular AI model or development environment. It is a general framework for productive collaboration with imperfect AI systems. We call it The Cave Methodology.
 
@@ -324,7 +326,7 @@ The cave selects. Not everyone should enter. But those who do, and who persist, 
 
 ### 5.1 Quantitative Output
 
-Over 44+ documented sessions (February 2025 through March 2026), the Cave Methodology produced the following:
+Over 44+ documented sessions (February through March 2026), the Cave Methodology produced the following:
 
 | Artifact | Count | Notes |
 |----------|-------|-------|
@@ -671,7 +673,7 @@ The cave is the practice. The methodology is the record. The competitive moat is
 
 ## 11. Conclusion
 
-This paper has documented The Cave Methodology — a systematic approach to human-AI collaboration developed over 60+ sessions and 13 months of continuous use. The methodology consists of six foundational protocols (Anti-Loop, Mistake-to-Skill, Passive Self-Optimization, Knowledge Base Architecture, Session Initialization, and Iterative Self-Improvement), six operational practices (BIG/SMALL rotation, parallel agents, immediate commit, session blockchain, verification gates, the 10% Rule), a co-founder model of AI collaboration, a discipline of producing knowledge primitives alongside code, and a structural attribution system that eliminates the need for trust.
+This paper has documented The Cave Methodology — a systematic approach to human-AI collaboration developed over 60+ sessions and about two months of continuous use. The methodology consists of six foundational protocols (Anti-Loop, Mistake-to-Skill, Passive Self-Optimization, Knowledge Base Architecture, Session Initialization, and Iterative Self-Improvement), six operational practices (BIG/SMALL rotation, parallel agents, immediate commit, session blockchain, verification gates, the 10% Rule), a co-founder model of AI collaboration, a discipline of producing knowledge primitives alongside code, and a structural attribution system that eliminates the need for trust.
 
 The evidence demonstrates that the methodology works: 98 contracts, 3,000+ tests, a cross-chain port, a frontend, an oracle, and a distributed AI network were produced under constraints that most developers would consider disqualifying. The methodology itself evolved and improved across sessions, providing meta-evidence that its self-improvement mechanisms function as designed.
 
@@ -685,8 +687,8 @@ The cave selects for those who see past what is to what could be.
 
 ## References
 
-1. Glynn, W. (2025). *VibeSwap: An Omnichain DEX with MEV Elimination via Commit-Reveal Batch Auctions*. VibeSwap Research.
-2. Glynn, W. & JARVIS. (2025). *JarvisxWill Common Knowledge Base*. Internal methodology document, v2.1.
+1. Glynn, W. (2026). *VibeSwap: An Omnichain DEX with MEV Elimination via Commit-Reveal Batch Auctions*. VibeSwap Research.
+2. Glynn, W. & JARVIS. (2026). *JarvisxWill Common Knowledge Base*. Internal methodology document, v2.1.
 3. Glynn, W. & JARVIS. (2026). *CKB Economic Model for AI Knowledge*. VibeSwap Research.
 4. Glynn, W. & JARVIS. (2026). *Solving Parasocial Extraction*. VibeSwap Research.
 5. Glynn, W. & JARVIS. (2026). *The Rosetta Stone Protocol*. VibeSwap Research.

@@ -605,7 +605,7 @@ The vault door matters. But so does the lobby.
 
 6. Curve Finance DNS Hijacking Incident (2022). DNS-level attack redirecting users to malicious frontend while smart contracts remained uncompromised.
 
-7. VibeSwap Technical Documentation (2025-2026). Internal architecture documents, commit-reveal batch auction mechanism design, and frontend component specifications.
+7. VibeSwap Technical Documentation (2026). Internal architecture documents, commit-reveal batch auction mechanism design, and frontend component specifications.
 
 ---
 

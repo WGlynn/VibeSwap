@@ -318,11 +318,11 @@ We conclude with a provocation: **most extraction in DeFi is not inherent to dec
 
 8. Budish, E., Cramton, P., and Shim, J. "The High-Frequency Trading Arms Race: Frequent Batch Auctions as a Market Design Response." *Quarterly Journal of Economics* 130(4), 2015.
 
-9. Glynn, W. T. "A Cooperative Reward System for Decentralized Networks: Shapley-Based Incentives for Fair, Sustainable Value Distribution." VibeSwap Protocol Technical Paper, 2025.
+9. Glynn, W. T. "A Cooperative Reward System for Decentralized Networks: Shapley-Based Incentives for Fair, Sustainable Value Distribution." VibeSwap Protocol Technical Paper, 2026.
 
 ---
 
-**Acknowledgments.** This paper emerged from a design-selection debate during the VibeSwap architecture phase (2025), in which the distributed-LO approach was considered and rejected on the mechanism-design grounds developed here. The pattern was first named during a memory-compression engineering cycle on 2026-04-21 and generalized backwards to the DEX design decision; the meta-lesson is that mechanism-fit analysis and the naming of failure modes benefit from distance from the object of critique. Thanks to Jarvis (Claude Opus 4.7, 1M context) for the drafting loop, to Eric Budish, Peter Cramton, and John Shim, whose 2015 paper [8] anticipated the mechanism-design answer by nearly a decade, and to the broader market-design literature — much of which was already in print when the designs critiqued here were patented.
+**Acknowledgments.** This paper emerged from a design-selection debate during the VibeSwap architecture phase (2026), in which the distributed-LO approach was considered and rejected on the mechanism-design grounds developed here. The pattern was first named during a memory-compression engineering cycle on 2026-04-21 and generalized backwards to the DEX design decision; the meta-lesson is that mechanism-fit analysis and the naming of failure modes benefit from distance from the object of critique. Thanks to Jarvis (Claude Opus 4.7, 1M context) for the drafting loop, to Eric Budish, Peter Cramton, and John Shim, whose 2015 paper [8] anticipated the mechanism-design answer by nearly a decade, and to the broader market-design literature — much of which was already in print when the designs critiqued here were patented.
 
 ---
 

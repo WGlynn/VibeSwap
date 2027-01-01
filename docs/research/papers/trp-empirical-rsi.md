@@ -66,7 +66,7 @@ TRP's subagent architecture is a domain-specific RLM. The TRP Runner coordinator
 
 ### 2.3 Memory-Augmented Agents (MemAgents / MIRIX)
 
-The MIRIX architecture (ICLR 2026) employs 6 memory types — Core, Episodic, Semantic, Procedural, Resource, and Knowledge Vault — managed by dedicated agents and a meta-controller. TRP implements 5 of these 6 types: CKB (Core), SESSION_STATE.md (Episodic), MEMORY.md (Semantic index), TRP Runner protocols (Procedural), and `docs/` (Knowledge Vault). The meta-controller is the protocol chain defined in the project's CLAUDE.md configuration file.
+The MIRIX architecture (arXiv 2507.07957, 2025) employs 6 memory types — Core, Episodic, Semantic, Procedural, Resource, and Knowledge Vault — managed by dedicated agents and a meta-controller. TRP implements 5 of these 6 types: CKB (Core), SESSION_STATE.md (Episodic), MEMORY.md (Semantic index), TRP Runner protocols (Procedural), and `docs/` (Knowledge Vault). The meta-controller is the protocol chain defined in the project's CLAUDE.md configuration file.
 
 The key architectural difference is that MIRIX was designed top-down as a research system, while TRP's memory architecture emerged bottom-up from operational pressure. The SESSION_STATE file exists because the LLM has no memory between sessions. The MEMORY.md index exists because loading all memory files on boot exceeded the context budget. The tiered HOT/WARM/COLD classification exists because not all knowledge is relevant to every task. Each component was a response to a specific failure mode, not a theoretical desideratum.
 
@@ -503,12 +503,12 @@ The system that improved the code then improved itself. That is recursion. The e
 
 1. Good, I.J. (1965). "Speculations Concerning the First Ultraintelligent Machine." *Advances in Computers*, vol. 6, pp. 31-88.
 2. Bostrom, N. (2014). *Superintelligence: Paths, Dangers, Strategies.* Oxford University Press.
-3. Patel, V. et al. (2025). "Instruction-Level Weight Synthesis for Large Language Models." arXiv:2509.00251.
-4. Zhang, Y. et al. (2025). "Recursive Language Models." MIT CSAIL Technical Report.
+3. Costa, R. (2025). "Instruction-Level Weight Shaping: A Framework for Self-Improving AI Agents." *arXiv:2509.00251*.
+4. Zhang, A. L., Kraska, T., & Khattab, O. (2025). "Recursive Language Models." *arXiv:2512.24601*.
 5. Liu, N.F. et al. (2023). "Lost in the Middle: How Language Models Use Long Contexts." arXiv:2307.03172.
 6. ICLR 2026 Workshop on AI with Recursive Self-Improvement. Rio de Janeiro, April 26-27, 2026.
-7. MIRIX (2026). "MemAgents: Multi-Type Memory for LLM Agents." ICLR 2026.
-8. arXiv:2603.23013 (2026). "Knowledge Access Outperforms Model Scale in User-Specific Tasks."
+7. Wang, Y., & Chen, X. (2025). "MIRIX: Multi-Agent Memory System for LLM-Based Agents." *arXiv:2507.07957*.
+8. Liu, X., He, B., Liu, X., Luo, A., Zhang, H., & Chen, H. (2026). "Knowledge Access Beats Model Size: Memory Augmented Routing for Persistent AI Agents." *arXiv:2603.23013*.
 9. Glynn, W. & JARVIS. (2026). "Symbolic Compression in Human-AI Knowledge Systems." VibeSwap Research.
 10. Glynn, W. & JARVIS. (2026). "TRP Pattern Taxonomy: 53 Rounds of Adversarial Review." VibeSwap Research.
 11. Glynn, W. & JARVIS. (2026). "The Two Loops: Knowledge Extraction and Documentation as Development Methodology." VibeSwap Research.

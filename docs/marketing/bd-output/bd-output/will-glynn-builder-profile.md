@@ -50,7 +50,7 @@ Solidity · Foundry · OpenZeppelin · UUPS Proxies · React · Vite · Tailwind
 
 ### Founder & Protocol Engineer — VibeSwap
 
-*2025 – Present*
+*2026 – Present*
 
 Built a full-stack omnichain DEX from zero: 438 Solidity files across 34 module directories, 349 frontend components, a sovereign CKB-fork chain (26 cell-type-scripts building, dev chain mining blocks), multi-shard AI agent system, Python oracle, and 122 research papers. Designed commit-reveal batch auctions, Shapley reward distribution, augmented governance, and the cooperative capitalism economic model. Zero external funding. Not yet publicly deployed — see repo status.
 

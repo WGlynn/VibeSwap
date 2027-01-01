@@ -560,5 +560,5 @@ Related work:
   Faraday1. (2026). "Coordination Dynamics."
   Faraday1. (2026). "Attract-Push-Repel."
   Faraday1. (2026). "Convergence Thesis."
-  FW13. (2025). "IT Token Vision." VibeSwap Session 18.
+  FW13. (2026). "IT Token Vision." VibeSwap Session 18.
 ```

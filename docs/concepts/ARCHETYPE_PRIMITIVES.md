@@ -2,9 +2,9 @@
 
 **Logical Archetype Primitives for the VibeSwap Protocol**
 
-*Faraday1, February 2025*
+*Faraday1, February 2026*
 
-*Depends on: The Transparency Theorem, The Provenance Thesis, The Inversion Principle (Glynn, 2025)*
+*Depends on: The Transparency Theorem, The Provenance Thesis, The Inversion Principle (Glynn, 2026)*
 
 ---
 
@@ -321,13 +321,13 @@ The Inversion Principle is a liberation from the toxic IP model. It is not — a
 ---
 
 ```
-Glynn, W. (2025). "The Epistemic Gate Archetypes: Logical Archetype
+Glynn, W. (2026). "The Epistemic Gate Archetypes: Logical Archetype
 Primitives for the VibeSwap Protocol." VibeSwap Protocol Documentation.
-February 2025.
+February 2026.
 
 Depends on:
-  Glynn, W. (2025). "The Transparency Theorem."
-  Glynn, W. (2025). "The Provenance Thesis."
-  Glynn, W. (2025). "The Inversion Principle."
+  Glynn, W. (2026). "The Transparency Theorem."
+  Glynn, W. (2026). "The Provenance Thesis."
+  Glynn, W. (2026). "The Inversion Principle."
   Glynn, W. (2018). "Wallet Security Fundamentals."
 ```

@@ -38,7 +38,7 @@ async function generateDocx() {
         }),
         new Paragraph({
           children: [
-            new TextRun({ text: "February 2025", italics: true, size: 22 }),
+            new TextRun({ text: "February 2026", italics: true, size: 22 }),
           ],
           alignment: AlignmentType.CENTER,
           spacing: { after: 600 },
@@ -94,7 +94,7 @@ async function generateDocx() {
         new Paragraph({
           children: [
             new TextRun({
-              text: 'In 2025, those of us building with AI-assisted development tools—what has come to be known as "vibe coding"—find ourselves in our own cave. The scraps we work with are large language models that hallucinate, lose context, suggest deprecated APIs, and occasionally produce code that would make a junior developer wince. Our cave is the gap between what AI could be and what it currently is: a brilliant but unreliable partner prone to confident mistakes.',
+              text: 'In 2026, those of us building with AI-assisted development tools—what has come to be known as "vibe coding"—find ourselves in our own cave. The scraps we work with are large language models that hallucinate, lose context, suggest deprecated APIs, and occasionally produce code that would make a junior developer wince. Our cave is the gap between what AI could be and what it currently is: a brilliant but unreliable partner prone to confident mistakes.',
               size: 22,
             }),
           ],
@@ -382,7 +382,7 @@ async function generateDocx() {
         }),
         new Paragraph({
           children: [
-            new TextRun({ text: "— Solo builders everywhere, 2025", size: 20 }),
+            new TextRun({ text: "— Solo builders everywhere, 2026", size: 20 }),
           ],
           alignment: AlignmentType.CENTER,
           spacing: { after: 400 },

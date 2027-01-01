@@ -186,7 +186,7 @@ python -m oracle.main
 
 ---
 
-## Recent Session State (Feb 2025)
+## Recent Session State (Feb 2026)
 
 ### Just Completed
 - Fixed wallet detection for BOTH external wallets (MetaMask etc) AND device wallets (WebAuthn/passkeys)

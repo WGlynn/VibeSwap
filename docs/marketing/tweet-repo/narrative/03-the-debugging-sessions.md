@@ -2,7 +2,7 @@
 
 You correct it. It overcorrects. You correct again. It reverts to the original mistake. Four messages deep in a circular argument with a machine that lost the thread.
 
-This is vibe coding in 2025.
+This is vibe coding in 2026.
 
 And somehow, we shipped 351 contracts.
 

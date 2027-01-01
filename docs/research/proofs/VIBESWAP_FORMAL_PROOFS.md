@@ -4,7 +4,7 @@
 
 VibeSwap Protocol
 
-February 2025
+February 2026
 
 ---
 
@@ -454,4 +454,4 @@ All theorems in Section 3 are classified as **Formal** or **Architectural**.
 
 ---
 
-*Manuscript prepared February 2025. Correspondence: will@vibeswap.io*
+*Manuscript prepared February 2026. Correspondence: will@vibeswap.io*

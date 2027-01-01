@@ -120,7 +120,7 @@ VibeSwap was built with:
 
 Tony Stark built the Mark I to escape. We built the first fair protocol to set everyone free.
 
-**February 11, 2025** — The repo went public.
+**February 11, 2026** — The repo went public.
 
 ---
 

@@ -1,7 +1,7 @@
 # In a Cave, With a Box of Scraps: A Thesis on Solo Building with Vibe Coding in the Pre-Jarvis Era
 
 **Faraday1**
-*February 2025*
+*February 2026*
 
 ---
 
@@ -18,7 +18,7 @@ This paper examines the practice of "vibe coding"—the emerging methodology of 
 
 The line is meant as an insult, a dismissal of lesser engineers who cannot replicate Stark's genius. But embedded within it is a profound truth about innovation: sometimes the most transformative technologies are born not in pristine laboratories with unlimited resources, but in caves, with scraps, under pressure, by those stubborn enough to believe that constraints are merely suggestions.
 
-In 2025, those of us building with AI-assisted development tools—what has come to be known as "vibe coding"—find ourselves in our own cave. The scraps we work with are large language models that hallucinate, lose context, suggest deprecated APIs, and occasionally produce code that would make a junior developer wince. Our cave is the gap between what AI *could* be and what it *currently is*: a brilliant but unreliable partner prone to confident mistakes.
+In 2026, those of us building with AI-assisted development tools—what has come to be known as "vibe coding"—find ourselves in our own cave. The scraps we work with are large language models that hallucinate, lose context, suggest deprecated APIs, and occasionally produce code that would make a junior developer wince. Our cave is the gap between what AI *could* be and what it *currently is*: a brilliant but unreliable partner prone to confident mistakes.
 
 And yet, we build anyway.
 

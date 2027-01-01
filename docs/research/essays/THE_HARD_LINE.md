@@ -2,9 +2,9 @@
 
 **On the Absolute Boundary Between Contribution Provenance and Personal Privacy**
 
-*Faraday1, February 2025*
+*Faraday1, February 2026*
 
-*Companion to: The Epistemic Gate Archetypes (Glynn, 2025)*
+*Companion to: The Epistemic Gate Archetypes (Glynn, 2026)*
 
 ---
 
@@ -214,14 +214,14 @@ The Epistemic Gate ends the first by making contribution provenance public and f
 ---
 
 ```
-Glynn, W. (2025). "The Hard Line: On the Absolute Boundary Between
+Glynn, W. (2026). "The Hard Line: On the Absolute Boundary Between
 Contribution Provenance and Personal Privacy." VibeSwap Protocol
-Documentation. February 2025.
+Documentation. February 2026.
 
 Depends on:
-  Glynn, W. (2025). "The Epistemic Gate Archetypes."
-  Glynn, W. (2025). "The Inversion Principle."
-  Glynn, W. (2025). "The Provenance Thesis."
+  Glynn, W. (2026). "The Epistemic Gate Archetypes."
+  Glynn, W. (2026). "The Inversion Principle."
+  Glynn, W. (2026). "The Provenance Thesis."
   Glynn, W. (2018). "Wallet Security Fundamentals."
   Hughes, E. (1993). "A Cypherpunk's Manifesto."
 ```

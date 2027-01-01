@@ -2,15 +2,15 @@
 
 **On the Public Contribution Graph as the Successor to Intellectual Property and Copyright in the Post-Transparency Era**
 
-*Faraday1, February 2025*
+*Faraday1, February 2026*
 
-*Sequel to: The Transparency Theorem (Glynn, 2025)*
+*Sequel to: The Transparency Theorem (Glynn, 2026)*
 
 ---
 
 ## Abstract
 
-The Transparency Theorem (Glynn, 2025) demonstrated that sufficiently advanced human-AI collaboration will render all client-facing code reconstructable from observable behavior, collapsing the information asymmetry that underpins intellectual property (IP) and copyright in software. This paper addresses the question that collapse leaves behind: *If code cannot be owned, how do creators get credited and compensated?*
+The Transparency Theorem (Glynn, 2026) demonstrated that sufficiently advanced human-AI collaboration will render all client-facing code reconstructable from observable behavior, collapsing the information asymmetry that underpins intellectual property (IP) and copyright in software. This paper addresses the question that collapse leaves behind: *If code cannot be owned, how do creators get credited and compensated?*
 
 We propose that a **public contribution graph** — a temporally immutable, cryptographically verifiable record of who contributed what idea, when, and in what context — provides a strictly superior replacement for IP and copyright. We prove that contribution provenance is the one artifact that cannot be reconstructed by AI observation, making it the natural atomic unit of value in the post-transparency economy. We present the VibeSwap messaging board and Shapley distribution system as a working implementation of this model.
 
@@ -348,12 +348,12 @@ VibeSwap implements all four.
 ### Citation
 
 ```
-Glynn, W. (2025). "The Provenance Thesis: On the Public Contribution
+Glynn, W. (2026). "The Provenance Thesis: On the Public Contribution
 Graph as the Successor to Intellectual Property and Copyright in the
-Post-Transparency Era." VibeSwap Protocol Documentation. February 2025.
+Post-Transparency Era." VibeSwap Protocol Documentation. February 2026.
 
 Depends on:
-  Glynn, W. (2025). "The Transparency Theorem." VibeSwap Protocol Docs.
+  Glynn, W. (2026). "The Transparency Theorem." VibeSwap Protocol Docs.
 ```
 
 ---

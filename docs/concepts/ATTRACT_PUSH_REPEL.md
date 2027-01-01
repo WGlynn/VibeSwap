@@ -368,5 +368,5 @@ Related work:
   Faraday1. (2026). "Coordination Dynamics."
   Faraday1. (2026). "The IT Meta-Pattern."
   Faraday1. (2026). "Augmented Governance."
-  Faraday1. (2025). "The Inversion Principle."
+  Faraday1. (2026). "The Inversion Principle."
 ```

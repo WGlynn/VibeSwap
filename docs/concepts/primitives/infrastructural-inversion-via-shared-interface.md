@@ -1,6 +1,6 @@
 # Infrastructural Inversion via Shared Interface
 
-**Status**: shipped (cycle: federated-consensus, 2025-late)
+**Status**: shipped (cycle: federated-consensus, 2026)
 **First instance**: `FederatedConsensus.sol` — off-chain authorities (GOVERNMENT, COURT, REGULATOR) and on-chain authorities (DAO, TRIBUNAL, ARBITRATION, REGULATOR) vote through identical interface
 **Companions**: [`bonded-permissionless-contest`](./bonded-permissionless-contest.md), [`fail-closed-on-upgrade`](./fail-closed-on-upgrade.md)
 

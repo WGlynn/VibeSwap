@@ -223,9 +223,9 @@ The math has existed since 1948. We connected it. This is the third vertex of th
 
 4. International Energy Agency (2025). "Electricity 2025: Analysis and forecast to 2027." IEA Report.
 
-5. ILWS Authors (2025). "Instruction-Level Weight Synthesis: System Instructions as Externalized Pseudo-Parameters." *arXiv:2509.00251*.
+5. Costa, R. (2025). "Instruction-Level Weight Shaping: A Framework for Self-Improving AI Agents." *arXiv:2509.00251*.
 
-6. Knowledge Access Study (2026). "Memory-Augmented Routing for User-Specific Tasks." *arXiv:2603.23013*.
+6. Liu, X., He, B., Liu, X., Luo, A., Zhang, H., & Chen, H. (2026). "Knowledge Access Beats Model Size: Memory Augmented Routing for Persistent AI Agents." *arXiv:2603.23013*.
 
 7. Shapley, L. S. (1953). "A Value for n-Person Games." *Contributions to the Theory of Games*, 2(28), 307-317.
 

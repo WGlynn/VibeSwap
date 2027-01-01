@@ -2,7 +2,7 @@
 
 **On the Inevitable Collapse of Code Privacy Under Human-AI Collaborative Development**
 
-*Faraday1, February 2025*
+*Faraday1, February 2026*
 
 ---
 
@@ -85,7 +85,7 @@ This is not speculative — it is a mathematical property of statistical learnin
 
 ## 4. Live Demonstration: Exhibit A
 
-On February 11, 2025, during a VibeSwap development session, the following occurred:
+On February 11, 2026, during a VibeSwap development session, the following occurred:
 
 **Input**: A single natural language instruction:
 > "I want a messaging interface similar to Telegram for easy accessibility"
@@ -203,7 +203,7 @@ The medium is the message. The cave is the workshop. The code is public.
 ### Citation
 
 ```
-Glynn, W. (2025). "The Transparency Theorem: On the Inevitable Collapse
+Glynn, W. (2026). "The Transparency Theorem: On the Inevitable Collapse
 of Code Privacy Under Human-AI Collaborative Development." VibeSwap
-Protocol Documentation. February 2025.
+Protocol Documentation. February 2026.
 ```

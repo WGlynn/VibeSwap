@@ -231,7 +231,7 @@ It's in our hands.
 4. Nakamoto, S. (2008). *Bitcoin: A peer-to-peer electronic cash system.*
 5. Licho (2023). *Ergon: Proof of work as money.* ergon.moe.
 6. NIST (2024). *Post-Quantum Cryptography Standardization.* FIPS 203, 204, 205.
-7. Glynn, W. (2025). *VibeSwap: MEV Dissolution Through Commit-Reveal Batch Auctions.*
+7. Glynn, W. (2026). *VibeSwap: MEV Dissolution Through Commit-Reveal Batch Auctions.*
 8. Glynn, W. (2018). *Wallet Security Fundamentals.*
 
 ---

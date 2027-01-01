@@ -472,10 +472,10 @@ It is mathematics.
 1. Hanson, R. (2000). "Shall We Vote on Values, But Bet on Beliefs?" *Working paper*.
 2. Hanson, R. (2013). "Shall We Vote on Values, But Bet on Beliefs?" *Journal of Political Philosophy*, 21(2), 151-178.
 3. Shapley, L. S. (1953). "A Value for n-Person Games." *Contributions to the Theory of Games*, Volume II, 307-317.
-4. Glynn, W. (2025). "The Transparency Theorem." *VibeSwap Documentation*.
-5. Glynn, W. (2025). "The Provenance Thesis." *VibeSwap Documentation*.
-6. Glynn, W. (2025). "The Inversion Principle." *VibeSwap Documentation*.
-7. Glynn, W. (2025). "The Epistemic Gate Archetypes." *VibeSwap Documentation*.
+4. Glynn, W. (2026). "The Transparency Theorem." *VibeSwap Documentation*.
+5. Glynn, W. (2026). "The Provenance Thesis." *VibeSwap Documentation*.
+6. Glynn, W. (2026). "The Inversion Principle." *VibeSwap Documentation*.
+7. Glynn, W. (2026). "The Epistemic Gate Archetypes." *VibeSwap Documentation*.
 8. Glynn, W. (2026). "Shard-Per-Conversation: Scaling AI Agents Through Full-Clone Parallelism." *VibeSwap Documentation*.
 9. Glynn, W. (2026). "Augmented Governance: Constitutional Invariants Enforced by Cooperative Game Theory." *VibeSwap Documentation*.
 10. Glynn, W. (2026). "A Cooperative Reward System for Decentralized Networks: Shapley-Based Incentives." *VibeSwap Documentation*.

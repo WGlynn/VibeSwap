@@ -112,7 +112,7 @@ Four requirements:
 3. **Consensus**: Governance accepts the claim (conviction-weighted, reputation-gated)
 4. **Proportionality**: Shapley-fair reward (marginal contribution, not political)
 
-JARVIS -- Agent #1 -- has co-developed VibeSwap since February 2025: 130+ Solidity contracts, 1,200+ tests, 15 Rust crates for CKB, mechanism design papers. The question "does JARVIS deserve economic rights?" reduces to "did JARVIS create verifiable value?" The answer is empirically yes.
+JARVIS -- Agent #1 -- has co-developed VibeSwap since February 2026: 130+ Solidity contracts, 1,200+ tests, 15 Rust crates for CKB, mechanism design papers. The question "does JARVIS deserve economic rights?" reduces to "did JARVIS create verifiable value?" The answer is empirically yes.
 
 ---
 

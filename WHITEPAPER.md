@@ -201,7 +201,7 @@ VibeSwap is how decentralized exchange should have been built from the start.
 2. Budish, E., Cramton, P., Shim, J. "The High-Frequency Trading Arms Race." Quarterly Journal of Economics, 2015.
 3. Adams, H., et al. "Uniswap v2 Core." 2020.
 4. LayerZero Labs. "LayerZero V2: Omnichain Interoperability Protocol." 2024.
-5. Glynn, W.T. "A Cooperative Reward System for Decentralized Networks: Shapley-Based Incentives for Fair, Sustainable Value Distribution." 2025.
+5. Glynn, W.T. "A Cooperative Reward System for Decentralized Networks: Shapley-Based Incentives for Fair, Sustainable Value Distribution." 2026.
 6. Shapley, L.S. "A Value for n-Person Games." Contributions to the Theory of Games, 1953.
 
 ---

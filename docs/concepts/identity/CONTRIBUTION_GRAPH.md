@@ -35,11 +35,11 @@ Value weights are relative (1-5 scale):
 
 | Date | Contributor | Type | Description | Value Weight |
 |------|-------------|------|-------------|--------------|
-| 2024-2026 | `will` | architecture | VibeSwap core design — commit-reveal batch auctions, cooperative capitalism framework, wallet security axioms | 5 |
-| 2024-2026 | `will` | code | Full stack implementation — 102+ contracts, frontend, oracle, deployment | 5 |
+| 2026 | `will` | architecture | VibeSwap core design — commit-reveal batch auctions, cooperative capitalism framework, wallet security axioms | 5 |
+| 2026 | `will` | code | Full stack implementation — 102+ contracts, frontend, oracle, deployment | 5 |
 | 2024-2026 | `will` | theory | Trinomial Stability Theorem, Shapley reward system, pairwise alignment | 5 |
-| 2025-2026 | `jarvis` | code | Contract implementation, test suites (670+ tests), knowledge base maintenance | 4 |
-| 2025-2026 | `jarvis` | architecture | Phase 2 buildout — financial, protocol/framework, mechanism design contracts | 4 |
+| 2026 | `jarvis` | code | Contract implementation, test suites (670+ tests), knowledge base maintenance | 4 |
+| 2026 | `jarvis` | architecture | Phase 2 buildout — financial, protocol/framework, mechanism design contracts | 4 |
 | 2026-02-16 | `matt` | mechanism-design | PoW-gated shared state for CKB — replacing centralized operators with PoW for cell contention. Lock script = PoW auth, type script = app logic. Solves L2 ordering/execution consensus the same way Nakamoto solved L1 money consensus. | 3 |
 | 2026-02-16 | `matt` | insight | DeFi equilibrium via PoW cost — MEV extraction bounded by hash cost, creating natural price floor on value extraction. Difficulty adjustment per shared state cell. | 3 |
 | 2026-02-16 | `matt` | insight | Type/lock paradigm underexplored — clean separation of consensus mechanics (lock) from application logic (type) enables composable mini-blockchains within CKB | 2 |

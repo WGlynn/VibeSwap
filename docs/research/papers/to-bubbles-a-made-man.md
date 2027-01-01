@@ -55,4 +55,4 @@ One fixes the incentives. The other fixes the foundation. Together: trust is unn
 
 ---
 
-**References** — [1] Linktree Creator Report 2024; Oxford Economics. [2] Faraday1 & JARVIS, "Solving Parasocial Extraction Methods with VibeSwap's Codebase," Feb. 2025. [3] VibeSwap Research, "The Trinomial Stability Theorem," v2.0, Feb. 2026. — *Written with a conspicuous lack of blockchain jargon, on purpose. Capisce?*
+**References** — [1] Linktree Creator Report 2024; Oxford Economics. [2] Faraday1 & JARVIS, "Solving Parasocial Extraction Methods with VibeSwap's Codebase," Feb. 2026. [3] VibeSwap Research, "The Trinomial Stability Theorem," v2.0, Feb. 2026. — *Written with a conspicuous lack of blockchain jargon, on purpose. Capisce?*

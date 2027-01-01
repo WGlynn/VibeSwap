@@ -14167,7 +14167,7 @@ Every breakthrough in human prosperity has been accompanied by a breakthrough in
 | Medieval | Clocks/Time-rate wages | Verifiable labor contracts |
 | Industrial | Third-party intermediaries | Global commerce |
 | 2009 | Bitcoin/Blockchain | Trustless peer-to-peer value transfer |
-| 2025 | VibeSwap/IIA | Trustless peer-to-peer exchange |
+| 2026 | VibeSwap/IIA | Trustless peer-to-peer exchange |
 
 ### 1.2 The Evolution of Trust Technologies
 
@@ -14356,7 +14356,7 @@ The Nash equilibrium of VibeSwap is honest participation because no deviating st
 Each trust technology builds on the previous:
 
 ```
-Layer 5: VibeSwap (2025)
+Layer 5: VibeSwap (2026)
 ├── Trustless exchange
 ├── IIA mechanism design
 └── Builds on: Smart contracts, blockchain consensus
@@ -14419,8 +14419,8 @@ Bitcoin proved that value transfer could be trustless. VibeSwap proves that valu
 2. Szabo, N. "A Measure of Sacrifice" (2002)
 3. Szabo, N. "Trusted Third Parties are Security Holes" (2001)
 4. Nakamoto, S. "Bitcoin: A Peer-to-Peer Electronic Cash System" (2008)
-5. VibeSwap. "Intrinsic Altruism Whitepaper" (2025)
-6. VibeSwap. "IIA Empirical Verification" (2025)
+5. VibeSwap. "Intrinsic Altruism Whitepaper" (2026)
+6. VibeSwap. "IIA Empirical Verification" (2026)
 
 ---
 

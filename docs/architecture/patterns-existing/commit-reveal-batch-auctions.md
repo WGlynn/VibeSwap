@@ -65,7 +65,7 @@ Slashing (50% deposit forfeit) deters non-reveal attacks where an attacker commi
 
 ## Attribution
 
-- Origin: Will Glynn, VibeSwap genesis design (Feb 2025).
+- Origin: Will Glynn, VibeSwap genesis design (Jan 2026).
 - Hardened through TRP Rounds 1-49 and RSI Cycles 1-11. 0 CRIT/HIGH/MED open as of commit `117f3631`.
 - Audit validation: DeepSeek-V4lite Round-2 audit (2026-04-16) called the primary-market form "the gold standard."
 

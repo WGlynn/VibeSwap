@@ -49,7 +49,7 @@
 
 % ---- Abstract ----
 \begin{abstract}
-We present a novel architecture for persistent knowledge representation in stateless large language model (LLM) partnerships, developed empirically over 80+ collaborative sessions between a human developer and a Claude-family LLM. The system evolved from verbose natural language instructions ($\sim$1,425 lines) to a polysemic glyph codebook of 123 lines---an 84.5\% reduction in token cost with zero measured information loss. We formalize the mechanism through three theoretical lenses: information-theoretic compression (Shannon source coding applied to conceptual primitives), weight augmentation without weight modification (drawing on the Instruction-Level Weight Synthesis framework), and instruction-set architecture borrowed from processor design (CISC/RISC dual-load boot protocols). The resulting system---the Collaborative Knowledge Base (CKB)---demonstrates that context engineering is not prompt engineering at scale, but a fundamentally different discipline closer to compiler design than copywriting. We report empirical results showing qualitative orders-of-magnitude improvement in task execution quality, protocol adherence, and autonomous reasoning across the development arc. We further report that the recursive self-improvement loop (TRP) converges: 53 adversarial rounds drove all findings to zero across severity levels, while three full-stack RSI cycles demonstrated reproducible discovery with diminishing but positive returns---including a critical cross-contract vulnerability that 53 rounds of unit-level analysis missed, found only when the knowledge recursion directed the search to untested integration boundaries.
+We present a novel architecture for persistent knowledge representation in stateless large language model (LLM) partnerships, developed empirically over 80+ collaborative sessions between a human developer and a Claude-family LLM. The system evolved from verbose natural language instructions ($\sim$1,425 lines) to a polysemic glyph codebook of 123 lines---an 84.5\% reduction in token cost with zero measured information loss. We formalize the mechanism through three theoretical lenses: information-theoretic compression (Shannon source coding applied to conceptual primitives), weight augmentation without weight modification (drawing on the Instruction-Level Weight Shaping framework), and instruction-set architecture borrowed from processor design (CISC/RISC dual-load boot protocols). The resulting system---the Collaborative Knowledge Base (CKB)---demonstrates that context engineering is not prompt engineering at scale, but a fundamentally different discipline closer to compiler design than copywriting. We report empirical results showing qualitative orders-of-magnitude improvement in task execution quality, protocol adherence, and autonomous reasoning across the development arc. We further report that the recursive self-improvement loop (TRP) converges: 53 adversarial rounds drove all findings to zero across severity levels, while three full-stack RSI cycles demonstrated reproducible discovery with diminishing but positive returns---including a critical cross-contract vulnerability that 53 rounds of unit-level analysis missed, found only when the knowledge recursion directed the search to untested integration boundaries.
 \end{abstract}
 
 \noindent\textbf{Keywords:} context engineering, symbolic compression, human-AI collaboration, instruction-level weight shaping, recursive self-improvement, polysemic representation
@@ -60,7 +60,7 @@ We present a novel architecture for persistent knowledge representation in state
 
 Large language models are stateless. Every session begins at zero. The context window---currently ranging from 128K to 1M tokens depending on the model---is the entirety of the model's working memory. There is no persistent state, no learning between sessions, no accumulated skill. Every capability a user observes in a ``well-trained'' LLM assistant is, in reality, a function of two variables: the frozen base weights (immutable, owned by the model provider) and the context window contents (mutable, owned by the user).
 
-This paper argues that the context window is not a scratchpad. It is a \emph{weight augmentation surface}---a low-rank adapter written in natural language rather than gradient updates. This claim, initially developed empirically through the VibeSwap/Jarvis collaboration beginning February 2025, has since been independently validated by the Instruction-Level Weight Synthesis (ILWS) framework \citep{ilws2025}, which demonstrates that system instructions function as ``mutable, externalized pseudo-parameters'' producing behavioral changes ``akin to fine-tuning but without parameter modification.''
+This paper argues that the context window is not a scratchpad. It is a \emph{weight augmentation surface}---a low-rank adapter written in natural language rather than gradient updates. We came to this claim by building, in the VibeSwap/Jarvis collaboration that began on January 31, 2026. We were not the first: the Instruction-Level Weight Shaping (ILWS) framework \citep{ilws2025} had already described system instructions as ``external, auditable pseudo-parameters.''
 
 If context is computation, then context engineering is compiler design. And like compiler design, it has an optimization frontier: how much semantic content can be encoded per token? The system described in this paper---the Collaborative Knowledge Base (CKB)---reached 0.99 density (every line load-bearing) through a process we call \emph{symbolic compression}: the systematic replacement of natural language explanations with polysemic glyphs that address already-internalized knowledge in the model's effective weight space.
 
@@ -115,9 +115,9 @@ The ILWS framework \citep{ilws2025} provides the theoretical backbone. Under loc
 
 \noindent where $W_{\text{base}}$ represents frozen model weights, $L_S$ is the local smoothness coefficient, and $\kappa$ is a scaling constant from the local Lipschitz bound.
 
-The critical insight is that this is not metaphor. ILWS empirically demonstrates measurable behavioral changes from instruction edits equivalent in kind to gradient-based fine-tuning. Adobe's deployment study reported 4--5$\times$ throughput increases, 80\% time reduction, and hallucination rates dropping from $\sim$20\% to 90\%+ accuracy across 300+ sessions.
+The critical insight is that this is not metaphor. ILWS empirically demonstrates measurable behavioral changes from instruction edits equivalent in kind to gradient-based fine-tuning. The paper reports 4 to 5 times more tickets per hour and about 80\% lower time per ticket in an Adobe Commerce Cloud proof of concept, and about 80\% fewer audited hallucinations in enterprise support.
 
-Our system extends ILWS in a direction the original paper does not explore: what happens when the instruction-editing process is \emph{itself recursive}---when the system that benefits from better instructions is also the system that writes them?
+ILWS already has the agent propose edits to its own instructions. Our system leans on that part: what happens when the instruction-editing process is \emph{itself recursive}---when the system that benefits from better instructions is also the system that writes them?
 
 \subsection{Shannon Source Coding for Concepts}
 
@@ -199,7 +199,7 @@ Measured failure: approximately 40\% of user tokens were spent on re-orientation
 
 Introduction of \texttt{CLAUDE.md} and early CKB. Natural language instructions covering project structure, conventions, and behavioral guidelines ($\sim$500~lines). Immediate improvement in consistency, but rapid context consumption.
 
-\textbf{Key discovery:} Instructions placed in system-level files are treated by the model as \emph{axiomatic constraints}, while instructions in user messages are treated as \emph{suggestions}. This epistemic asymmetry---later formalized by ILWS---meant that identical content in different positions produced different behavioral adherence. Context \emph{position} matters as much as context \emph{content}.
+\textbf{Key discovery:} Instructions placed in system-level files are treated by the model as \emph{axiomatic constraints}, while instructions in user messages are treated as \emph{suggestions}. This epistemic asymmetry---also described by ILWS---meant that identical content in different positions produced different behavioral adherence. Context \emph{position} matters as much as context \emph{content}.
 
 \subsection{Phase 2: Tiered Knowledge (Sessions 20--40)}
 
@@ -331,7 +331,7 @@ During R0 compression of the CKB from 1,025 to 123 lines, the R2 knowledge scan 
 
 \begin{enumerate}[leftmargin=*]
     \item \textbf{Control Theory Orchestration (CTO)}: PID-inspired control for agent/process management---proportional, integral, and derivative terms governing agent spawn rates based on hardware utilization.
-    \item \textbf{Resource Memory}: The sixth memory type from the MIRIX taxonomy \citep{mirix2026}---formal tracking of available tools, APIs, and compute budgets.
+    \item \textbf{Resource Memory}: A memory type from the MIRIX taxonomy \citep{mirix2026}---formal tracking of available tools, APIs, and compute budgets.
     \item \textbf{ILWS/LoRA Analog}: Formal grounding of the CKB-as-weight-adapter thesis, connecting our empirical practice to the ILWS theoretical framework.
 \end{enumerate}
 
@@ -396,28 +396,30 @@ Cycle~3 produced an outsized discovery relative to its position because it searc
 \section{Convergence with Academic Literature}
 \label{sec:validation}
 
-The system was developed empirically beginning February 2025. Several academic papers, published months later, independently validate components of the architecture.
+\textbf{Correction (January 1, 2027).} An earlier version of this paper said our system came before ILWS and claimed temporal priority of implementation. That was wrong: our dates were a year off. Our work began on January 31, 2026, after ILWS, MIRIX and RLMs were published. We reached similar ideas later, by building. That version also had wrong titles or authors for several of the papers below; the references are now corrected.
+
+Table~\ref{tab:validation} lists papers with ideas close to parts of our architecture. We claim neither priority nor independent discovery.
 
 \begin{table}[h]
 \centering
-\caption{Temporal priority of implementation vs.\ formal publication}
+\caption{Related papers and our versions, with dates}
 \label{tab:validation}
 \begin{tabular}{@{}llll@{}}
 \toprule
-\textbf{Paper} & \textbf{Published} & \textbf{Our Prior Art} & \textbf{Correspondence} \\
+\textbf{Paper} & \textbf{Published} & \textbf{Our Version} & \textbf{Correspondence} \\
 \midrule
-ILWS & Sep 2025 & CKB (Feb 2025) & Instructions as weights \\
-RLMs (MIT) & Late 2025 & TRP Runner (Mar 2026) & Recursive delegation \\
-K $>$ Size & Mar 2026 & Weight augmentation & 8B+memory $>$ 235B \\
-ICLR RSI & Apr 2026 & TRP (Mar 2025) & RSI formalization \\
-MIRIX & Apr 2026 & CKB+MEMORY (Feb 2025) & Multi-type memory \\
+ILWS & Aug 2025 & CKB (Feb 2026) & Instructions as weights \\
+RLMs (MIT) & Dec 2025 & TRP Runner (Mar 2026) & Recursive delegation \\
+K $>$ Size & Mar 2026 & CKB (Feb 2026) & 8B+memory $>$ 235B \\
+ICLR RSI & Apr 2026 & TRP (Mar 2026) & RSI formalization \\
+MIRIX & Jul 2025 & CKB+MEMORY (Feb 2026) & Multi-type memory \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{The MIRIX Mapping}
 
-MIRIX \citep{mirix2026} proposes six memory types for agent systems. Our system implements all six:
+MIRIX \citep{mirix2026} uses six memory types: Core, Episodic, Semantic, Procedural, Resource Memory and Knowledge Vault. Our system has a counterpart for the first five and none for the Knowledge Vault. Our task lists are a kind MIRIX does not name:
 
 \begin{table}[h]
 \centering
@@ -431,7 +433,7 @@ Core & CKB & Session 1 \\
 Episodic & \texttt{SESSION\_STATE.md} & Session $\sim$15 \\
 Semantic & \texttt{MEMORY.md} (indexed, typed) & Session $\sim$40 \\
 Procedural & Protocol chain (\texttt{CLAUDE.md}) & Session $\sim$25 \\
-Prospective & Task lists, \texttt{WAL.md} & Session $\sim$30 \\
+Prospective (ours) & Task lists, \texttt{WAL.md} & Session $\sim$30 \\
 Resource & \texttt{reference\_local-tools.md} + CTO & Session 60 \\
 \bottomrule
 \end{tabular}
@@ -558,19 +560,19 @@ Liu, N.~F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., and
 \newblock Lost in the middle: How language models use long contexts.
 \newblock \emph{arXiv preprint arXiv:2307.03172}.
 
-\bibitem[{ILWS Authors}(2025)]{ilws2025}
-{ILWS Authors} (2025).
-\newblock Instruction-level weight synthesis: System instructions as externalized pseudo-parameters.
+\bibitem[Costa(2025)]{ilws2025}
+Costa, R. (2025).
+\newblock Instruction-level weight shaping: A framework for self-improving {AI} agents.
 \newblock \emph{arXiv preprint arXiv:2509.00251}.
 
 \bibitem[Zhang et~al.(2025)]{zhang2025rlm}
-Zhang, M. et~al. (2025).
-\newblock Recursive language models: Delegation over summarization.
-\newblock MIT CSAIL Technical Report.
+Zhang, A.~L., Kraska, T., and Khattab, O. (2025).
+\newblock Recursive language models.
+\newblock \emph{arXiv preprint arXiv:2512.24601}.
 
-\bibitem[{Knowledge Access Study}(2026)]{knowledge2026}
-{Knowledge Access Study} (2026).
-\newblock Memory-augmented routing for user-specific tasks.
+\bibitem[Liu et~al.(2026)]{knowledge2026}
+Liu, X., He, B., Liu, X., Luo, A., Zhang, H., and Chen, H. (2026).
+\newblock Knowledge access beats model size: Memory augmented routing for persistent {AI} agents.
 \newblock \emph{arXiv preprint arXiv:2603.23013}.
 
 \bibitem[{ICLR Workshop Committee}(2026)]{iclr2026rsi}
@@ -578,10 +580,10 @@ Zhang, M. et~al. (2025).
 \newblock AI with recursive self-improvement.
 \newblock International Conference on Learning Representations, Rio de Janeiro.
 
-\bibitem[{MIRIX Authors}(2026)]{mirix2026}
-{MIRIX Authors} (2026).
-\newblock Multi-type memory architecture for persistent agent systems.
-\newblock ICLR 2026 Workshop Paper.
+\bibitem[Wang and Chen(2025)]{mirix2026}
+Wang, Y., and Chen, X. (2025).
+\newblock {MIRIX}: Multi-agent memory system for {LLM}-based agents.
+\newblock \emph{arXiv preprint arXiv:2507.07957}.
 
 \bibitem[Hu et~al.(2021)]{hu2021lora}
 Hu, E.~J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., and Chen, W. (2021).

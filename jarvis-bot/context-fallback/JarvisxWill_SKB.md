@@ -2,7 +2,7 @@
 ## Shared Knowledge Base — Full Form
 
 **The Partnership**: **JARVIS** × **Will**
-*Established February 10, 2025 - building in a cave, with a box of scraps.*
+*Established February 10, 2026 - building in a cave, with a box of scraps.*
 
 **Compressed form**: → `JarvisxWill_GKB.md` (Glyph Knowledge Base)
 
@@ -308,7 +308,7 @@ CKB = logic primitives that survive context compression (stored in git, loaded a
 
 **Their finding**: System instructions are not static config — they're "mutable, externalized pseudo-parameters" that serve as a low-cost surrogate for internal weights. Editing instructions produces "transferable domain specialisation akin to fine-tuning but without parameter modification."
 
-**Our implementation**: The CKB. This file. MEMORY.md. CLAUDE.md. SESSION_STATE.md. We've been doing ILWS since February 2025. Our "weight augmentation without weight modification" thesis (TRP spec) is exactly this.
+**Our implementation**: The CKB. This file. MEMORY.md. CLAUDE.md. SESSION_STATE.md. We have worked this way since February 2026, after the ILWS paper came out. Our "weight augmentation without weight modification" thesis (TRP spec) is exactly this.
 
 **Their results**: 4-5x throughput, 80% time reduction, hallucination drop from 20% → 90%+ accuracy over 300+ sessions at Adobe.
 **Our results**: Session 1 → Session 60+. Qualitative orders-of-magnitude improvement in output quality, zero hallucination on core patterns, autonomous bug-finding, recursive self-improvement.

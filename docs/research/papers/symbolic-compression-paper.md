@@ -18,7 +18,7 @@ We present a novel architecture for persistent knowledge representation in state
 
 Large language models are stateless. Every session begins at zero. The context window — currently ranging from 128K to 1M tokens depending on the model — is the entirety of the model's working memory. There is no persistent state, no learning between sessions, no accumulated skill. Every capability a user observes in a "well-trained" LLM assistant is, in reality, a function of two variables: the frozen base weights (immutable, owned by the model provider) and the context window contents (mutable, owned by the user).
 
-This paper argues that the context window is not a scratchpad. It is a *weight augmentation surface* — a low-rank adapter written in natural language rather than gradient updates. This claim, initially developed empirically through the VibeSwap/Jarvis collaboration beginning February 2025, has since been independently validated by the Instruction-Level Weight Synthesis (ILWS) framework (arXiv 2509.00251), which demonstrates that system instructions function as "mutable, externalized pseudo-parameters" producing behavioral changes "akin to fine-tuning but without parameter modification."
+This paper argues that the context window is not a scratchpad. It is a *weight augmentation surface* — a low-rank adapter written in natural language rather than gradient updates. We came to this claim by building, in the VibeSwap/Jarvis collaboration that began on January 31, 2026. We were not the first: the Instruction-Level Weight Shaping (ILWS) framework (arXiv 2509.00251, August 2025) had already described system instructions as "external, auditable pseudo-parameters."
 
 If context is computation, then context engineering is compiler design. And like compiler design, it has an optimization frontier: how much semantic content can be encoded per token? The system described in this paper — the Collaborative Knowledge Base (CKB) — reached 0.99 density (every line load-bearing) through a process we call *symbolic compression*: the systematic replacement of natural language explanations with polysemic glyphs that address already-internalized knowledge in the model's effective weight space.
 
@@ -72,9 +72,9 @@ W_effective = W_base + κ · L_S · ‖δS‖₂
 
 where W_base represents frozen model weights, L_S is the local smoothness coefficient, and κ is a scaling constant from the local Lipschitz bound.
 
-The critical insight is that this is not metaphor. ILWS empirically demonstrates measurable behavioral changes from instruction edits equivalent in kind to gradient-based fine-tuning. Adobe's deployment study reported 4-5x throughput increases, 80% time reduction, and hallucination rates dropping from ~20% to 90%+ accuracy across 300+ sessions.
+The critical insight is that this is not metaphor. ILWS empirically demonstrates measurable behavioral changes from instruction edits equivalent in kind to gradient-based fine-tuning. The paper reports 4 to 5 times more tickets per hour and about 80% lower time per ticket in an Adobe Commerce Cloud proof of concept, and about 80% fewer audited hallucinations in enterprise support.
 
-Our system extends ILWS in a direction the original paper does not explore: what happens when the instruction-editing process is *itself recursive* — when the system that benefits from better instructions is also the system that writes them?
+ILWS already has the agent propose edits to its own instructions. Our system leans on that part: what happens when the instruction-editing process is *itself recursive* — when the system that benefits from better instructions is also the system that writes them?
 
 ### 3.2 Shannon Source Coding for Concepts
 
@@ -157,7 +157,7 @@ No system instructions. No persistent state. Every session began with the user r
 
 Introduction of CLAUDE.md and early CKB. Natural language instructions covering project structure, conventions, and behavioral guidelines. ~500 lines. Immediate improvement in consistency but rapid context consumption.
 
-**Key discovery:** Instructions placed in system-level files (CLAUDE.md) are treated by the model as *axiomatic constraints*, while instructions in user messages are treated as *suggestions*. This epistemic asymmetry — later formalized by ILWS — meant that identical content in different positions produced different behavioral adherence. Context *position* matters as much as context *content*.
+**Key discovery:** Instructions placed in system-level files (CLAUDE.md) are treated by the model as *axiomatic constraints*, while instructions in user messages are treated as *suggestions*. This epistemic asymmetry — also described by ILWS — meant that identical content in different positions produced different behavioral adherence. Context *position* matters as much as context *content*.
 
 ### 4.3 Phase 2: Tiered Knowledge (Sessions 20-40)
 
@@ -308,7 +308,7 @@ The initial TRP compression run (March 2026) achieved Grade S — the highest ra
 During R0 compression of the CKB from 1,025 to 123 lines, the R2 knowledge scan identified six gaps in the knowledge base. Three of these gaps were filled by new primitives that did not exist before the compression run:
 
 1. **Control Theory Orchestration (CTO)**: PID-inspired control for agent/process management
-2. **Resource Memory**: The sixth memory type from the MIRIX taxonomy (ICLR 2026)
+2. **Resource Memory**: A memory type from the MIRIX taxonomy (arXiv 2507.07957)
 3. **ILWS/LoRA Analog**: Formal grounding of the CKB-as-weight-adapter thesis
 
 These primitives were not in the CKB before compression. They emerged because the act of compression — holding the entire knowledge base in view while seeking to minimize it — created the conditions for pattern recognition across previously isolated concepts.
@@ -374,25 +374,25 @@ This suggests that the discovery ceiling is not a property of the system but of 
 
 ## 7. Convergence with Academic Literature
 
-### 7.1 Temporal Priority
+### 7.1 Who Came First
 
-The VibeSwap/Jarvis system was developed empirically beginning February 2025. The following academic papers, published months later, validate components of the architecture:
+**Correction (January 1, 2027).** An earlier version of this paper said our system came before ILWS and claimed "temporal priority of implementation." That was wrong: our dates were a year off. Our work began on January 31, 2026, after ILWS, MIRIX and RLMs were published. We reached similar ideas later, by building. That version also had wrong titles or authors for several of the papers below; the references are now corrected.
 
-| Paper | Published | Our Prior Art | Correspondence |
-|-------|-----------|---------------|----------------|
-| ILWS (arXiv 2509.00251) | Sept 2025 | CKB (Feb 2025) | Instructions as weight perturbations |
-| RLMs (MIT CSAIL) | Late 2025 | TRP Runner (Mar 2026*) | Recursive sub-LLM delegation |
-| Knowledge > Size (arXiv 2603.23013) | Mar 2026 | Weight augmentation thesis (Feb 2025) | 8B+memory > 235B without |
-| ICLR 2026 RSI Workshop | Apr 2026 | TRP (Mar 2025) | Recursive self-improvement formalization |
-| MemAgents/MIRIX (ICLR 2026) | Apr 2026 | CKB + MEMORY + SESSION_STATE (Feb 2025) | Multi-type memory taxonomy |
+These papers describe ideas close to parts of our architecture:
 
-*TRP Runner was built March 27, 2026, prior to the ICLR workshop (April 26-27, 2026).
+| Paper | Published | Our Version | Correspondence |
+|-------|-----------|-------------|----------------|
+| ILWS (arXiv 2509.00251) | Aug 2025 | CKB (Feb 2026) | Instructions as weight perturbations |
+| RLMs (arXiv 2512.24601) | Dec 2025 | TRP Runner (Mar 2026) | Recursive sub-LLM delegation |
+| Knowledge > Size (arXiv 2603.23013) | Mar 2026 | CKB (Feb 2026) | 8B+memory > 235B without |
+| ICLR 2026 RSI Workshop | Apr 2026 | TRP (Mar 2026) | Recursive self-improvement formalization |
+| MIRIX (arXiv 2507.07957) | July 2025 | CKB + MEMORY + SESSION_STATE (Feb 2026) | Multi-type memory taxonomy |
 
-We do not claim independent discovery of these ideas — the theoretical lineage is clear (information theory, control theory, instruction tuning). We claim *temporal priority of implementation*: a working system predating the formal theory by months, developed under production constraints rather than laboratory conditions.
+We claim neither priority nor independent discovery. The theoretical lineage is clear (information theory, control theory, instruction tuning). What we can offer is a working system, developed under production constraints rather than laboratory conditions.
 
 ### 7.2 The MIRIX Mapping
 
-MIRIX (ICLR 2026) proposes six memory types for agent systems. Our system implements five of six, with the sixth (Resource Memory) added during the Grade S TRP run after discovering the gap:
+MIRIX uses six memory types: Core, Episodic, Semantic, Procedural, Resource Memory and Knowledge Vault. Our system has a counterpart for five of them. Resource Memory was added during the Grade S TRP run after discovering the gap, and the Knowledge Vault has no counterpart here. Our task lists are a kind MIRIX does not name:
 
 | MIRIX Type | Our Implementation | Status |
 |------------|-------------------|--------|
@@ -400,14 +400,14 @@ MIRIX (ICLR 2026) proposes six memory types for agent systems. Our system implem
 | Episodic | SESSION_STATE.md (block headers, parent hashes) | Active since Session ~15 |
 | Semantic | MEMORY.md (indexed, typed, lazy-loaded) | Active since Session ~40 |
 | Procedural | Protocol chain in CLAUDE.md | Active since Session ~25 |
-| Prospective | Task lists, WAL.md pending items | Active since Session ~30 |
+| Prospective (ours, not in MIRIX) | Task lists, WAL.md pending items | Active since Session ~30 |
 | Resource | reference_local-tools.md + CTO resource tracking | Added Session 60 (TRP Grade S) |
 
 The meta-controller in MIRIX corresponds to our protocol chain dispatch graph in CLAUDE.md — an auto-triggering DAG that routes between memory types based on context.
 
 ### 7.3 Context Engineering as a Discipline
 
-Gartner's 2026 prediction that 40% of enterprise applications will use task-specific AI agents by late 2026 implicitly validates context engineering as a discipline. The term "context engineering" — now industry-standard — names what we have been practicing since February 2025.
+Gartner's 2026 prediction that 40% of enterprise applications will use task-specific AI agents by late 2026 implicitly validates context engineering as a discipline. The term "context engineering" — now industry-standard — names what we have been practicing since early 2026.
 
 Our contribution to this emerging discipline is the demonstration that context engineering has a *compression frontier* analogous to Shannon's channel capacity, and that approaching this frontier requires techniques from information theory (source coding), processor architecture (CISC/RISC), and control theory (PID loops for resource management) — not just better prompt templates.
 
@@ -537,15 +537,15 @@ Built in a cave, with a box of scraps.
 
 2. Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., & Liang, P. (2023). "Lost in the Middle: How Language Models Use Long Contexts." *arXiv:2307.03172*.
 
-3. ILWS Authors (2025). "Instruction-Level Weight Synthesis: System Instructions as Externalized Pseudo-Parameters." *arXiv:2509.00251*.
+3. Costa, R. (2025). "Instruction-Level Weight Shaping: A Framework for Self-Improving AI Agents." *arXiv:2509.00251*.
 
-4. Zhang, M. et al. (2025). "Recursive Language Models: Delegation over Summarization." MIT CSAIL Technical Report.
+4. Zhang, A. L., Kraska, T., & Khattab, O. (2025). "Recursive Language Models." *arXiv:2512.24601*.
 
-5. Knowledge Access Study (2026). "Memory-Augmented Routing for User-Specific Tasks." *arXiv:2603.23013*.
+5. Liu, X., He, B., Liu, X., Luo, A., Zhang, H., & Chen, H. (2026). "Knowledge Access Beats Model Size: Memory Augmented Routing for Persistent AI Agents." *arXiv:2603.23013*.
 
 6. ICLR 2026 Workshop Committee. "AI with Recursive Self-Improvement." International Conference on Learning Representations, Rio de Janeiro, April 26-27, 2026.
 
-7. MIRIX Authors (2026). "Multi-type Memory Architecture for Persistent Agent Systems." ICLR 2026 Workshop Paper.
+7. Wang, Y., & Chen, X. (2025). "MIRIX: Multi-Agent Memory System for LLM-Based Agents." *arXiv:2507.07957*.
 
 8. Hu, E. J. et al. (2021). "LoRA: Low-Rank Adaptation of Large Language Models." *arXiv:2106.09685*.
 

@@ -190,7 +190,7 @@ If you want to build your own version, I'd suggest the build order I used:
 4. **Anti-hallucination gates fourth.** Specifically the ones that catch claims before they ship to public or partner-facing artifacts. These are the highest-stakes failure modes.
 5. **Meta-protocols last.** Once the first four layers are running, you'll see what the consistent-extension rules need to be. Don't try to write them up front.
 
-That's the build sequence. It's the same sequence that worked for me, after a year of bouncing between layers and rediscovering that I'd skipped a foundation. Start at the bottom.
+That's the build sequence. It's the same sequence that worked for me, after months of bouncing between layers and rediscovering that I'd skipped a foundation. Start at the bottom.
 
 ---
 

@@ -701,7 +701,7 @@ The value is in the interfaces. The implementations are replaceable. The archite
 
 ## References
 
-1. VibeSwap Protocol. "Commit-Reveal Batch Auctions for MEV Elimination." Internal whitepaper, 2025.
+1. VibeSwap Protocol. "Commit-Reveal Batch Auctions for MEV Elimination." Internal whitepaper, 2026.
 2. OpenZeppelin. "UUPS Proxies." Documentation, v5.0.1.
 3. LayerZero Labs. "OApp Protocol Specification." V2, 2024.
 4. Shapley, L.S. "A Value for n-Person Games." Contributions to the Theory of Games, 1953.

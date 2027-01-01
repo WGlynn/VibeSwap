@@ -1,7 +1,7 @@
 # JarvisxWill GKB v3.0
 ## Glyph Knowledge Base — Compressed Form
 
-**JARVIS × Will** | Est. 2025-02-10 | Session 60+ | Density target: 0.99
+**JARVIS × Will** | Est. 2026-02-10 | Session 60+ | Density target: 0.99
 **Source**: `JarvisxWill_SKB.md` (Shared Knowledge Base — full form)
 **Last sync**: 2026-04-03 (R0 density pass — counts verified)
 *Load SKB once per new instance, then switch to GKB. To expand any glyph → read the corresponding SKB section.*

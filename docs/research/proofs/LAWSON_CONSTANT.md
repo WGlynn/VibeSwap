@@ -340,9 +340,9 @@ Structural Invariant in Cooperative Protocol Design." VibeSwap Protocol
 Documentation. March 2026.
 
 Depends on:
-  Glynn, W. (2025). "The Provenance Thesis."
-  Glynn, W. (2025). "The Transparency Theorem."
-  Glynn, W. (2025). "The Inversion Principle."
+  Glynn, W. (2026). "The Provenance Thesis."
+  Glynn, W. (2026). "The Transparency Theorem."
+  Glynn, W. (2026). "The Inversion Principle."
   VibeSwap (2026). "Formal Fairness Proofs."
   VibeSwap (2026). "Incentives Whitepaper."
 ```

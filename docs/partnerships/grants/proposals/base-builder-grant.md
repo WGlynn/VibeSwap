@@ -40,7 +40,7 @@ Most grant applications start with a pitch. This one starts with receipts.
 | Team allocation | 0% |
 | Open source | Yes — MIT license |
 
-This wasn't a hackathon project that got polished for a demo day. This is over a year of full-time building — a solo founder and an AI co-founder (JARVIS, Claude-powered) shipping production code every single day. The commit history tells the story: consistent, relentless, unfunded work.
+This wasn't a hackathon project that got polished for a demo day. This is months of full-time building — a solo founder and an AI co-founder (JARVIS, Claude-powered) shipping production code every single day. The commit history tells the story: consistent, relentless, unfunded work.
 
 ### The Technical Stack (All Shipping)
 - **Contracts**: Solidity 0.8.20, Foundry, OpenZeppelin v5.0.1 (UUPS upgradeable)

@@ -286,11 +286,11 @@ will@vibeswap.io
 </div>
 
 <div class="date">
-February 2025
+February 2026
 </div>
 
 <div style="margin-top: 3em; font-size: 10pt; color: #666;">
-Working Paper № 2025-01<br>
+Working Paper № 2026-01<br>
 Version 1.0
 </div>
 
@@ -1600,5 +1600,5 @@ Uniform clearing price, 14
 ---
 
 <div class="page-footer">
-VibeSwap Protocol — Mechanism Design for Cooperative Markets — Working Paper 2025-01
+VibeSwap Protocol — Mechanism Design for Cooperative Markets — Working Paper 2026-01
 </div>

@@ -42,7 +42,8 @@ const PEOPLE_PATH = join(process.env.JARVIS_FEED_DIR || join(homedir(), 'jarvis-
 const PEOPLE_CAP = 4000;
 // topics.md: public-safe briefs on what the chats discuss (Cadence, OPH), same contract as people.md.
 const TOPICS_PATH = join(process.env.JARVIS_FEED_DIR || join(homedir(), 'jarvis-feed'), 'topics.md');
-const TOPICS_CAP = 9000;
+// 9000 cut the file in half from 2026-12 on, so the bot missed the later decisions (Will 2027-01-01: read all of it).
+const TOPICS_CAP = 24000;
 // repos.md: latest public state of the repos the chats discuss (write-bot-repos.py), same contract.
 const REPOS_PATH = join(process.env.JARVIS_FEED_DIR || join(homedir(), 'jarvis-feed'), 'repos.md');
 const REPOS_CAP = 9000;
@@ -873,7 +874,9 @@ export async function loadSystemPrompt() {
   const topicsNote = await safeRead(TOPICS_PATH, 'topics.md');
   if (topicsNote && topicsNote.trim()) {
     dynamicParts.push(`<context type="topics" description="what the chats are about (Cadence, OPH); public facts and our measured numbers, written by Claude Code Jarvis">`);
-    dynamicParts.push(sanitizeContextForBot(topicsNote).slice(0, TOPICS_CAP));
+    const topicsText = sanitizeContextForBot(topicsNote);
+    if (topicsText.length > TOPICS_CAP) console.warn(`[memory] topics.md is ${topicsText.length} chars; only the first ${TOPICS_CAP} reach the bot`);
+    dynamicParts.push(topicsText.slice(0, TOPICS_CAP));
     dynamicParts.push('</context>');
     dynamicParts.push('');
   }

@@ -154,7 +154,7 @@ Second, opt-in attribution for explicit feedback signals at the RLHF layer. Quar
 
 Third, a public dispute mechanism for attribution claims. Peer challenge-response with bonded stake. Losing parties forfeit bond; winning parties receive settlement plus forfeit. This makes the compensation layer verifiable by participants rather than opaque.
 
-A lab that adopts these three components moves the field. The infrastructure exists in primitive form. The mathematical machinery is established. The precedent in decentralized-exchange mechanism design is documented and running in production. The work is in porting, not in inventing.
+A lab that adopts these three components moves the field. The infrastructure exists in primitive form. The mathematical machinery is established. The precedent in decentralized-exchange mechanism design is documented and built as contracts; it has not run in production. The work is in porting, not in inventing.
 
 ---
 
@@ -193,4 +193,4 @@ The compact proposed here is approximately right. It compensates some contributo
 
 ---
 
-*This paper is a proposal, not a demonstrated result. No frontier AI lab has deployed a Contribution Compact as described. The primitive stack referenced has been deployed at decentralized-exchange scale but not at AI-training scale. The transfer is architecturally analogous, not empirically proven. The paper is offered as a concrete design an AI lab could adopt in 2026, well-specified enough to be argued with, open enough to be revised.*
+*This paper is a proposal, not a demonstrated result. No frontier AI lab has deployed a Contribution Compact as described. The primitive stack referenced has been built as decentralized-exchange contracts; it has not run in production there or at AI-training scale. The transfer is architecturally analogous, not empirically proven. The paper is offered as a concrete design an AI lab could adopt in 2026, well-specified enough to be argued with, open enough to be revised.*
